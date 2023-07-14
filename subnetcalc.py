@@ -12,7 +12,7 @@ import ipaddress
 
 
 def get_config(filename):
-  print('get_config')
+  print('## get_config')
   data = json.load( open(filename) )
   return data
 
@@ -25,7 +25,7 @@ def show_config(data):
 
 
 def do_subnets(data):
-  print('run')
+  print('## run')
 
   cidr = data['cidr']
 
@@ -88,23 +88,27 @@ def do_subnets(data):
     # Get subnets by range
     r_begin = prefix_pos
     r_end   = r_begin + qtd
-
     subnets = prefixes[r_begin:r_end]
-    print( f'layer: {layer} - {name:18} = ', subnets )
 
     # subnet_end: mark the 'last' subnet of the list to the next iteration
     subnet_end = prefixes[r_end]
   # print( f'End  : {subnet_end}' )
 
+    # Output
+    sub = []
+    for s in subnets: sub.append( s.compressed )
+    print( f'layer: {layer} - {name:18} = ', sub )
+
   # end loop
 
-  return subnets
+  return # subnets
 
 
 def run(filename):
   data = get_config(filename)
   show_config(data)
   do_subnets(data)
+  print()
 
 if __name__ == '__main__':
 
