@@ -106,7 +106,7 @@ def run(filename):
   show_config(data)
   do_subnets(data)
 
-if '__main__' == '__main__':
+if __name__ == '__main__':
 
   run('examples/default.json')
   run('examples/example.json')

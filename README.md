@@ -7,9 +7,9 @@ A command line utility to calculate VPC subnets organized in layers of different
     ## Example 1
     $ subnetcalc -f examples/default.json
       cidr: 10.100.0.0/16
-      layer: 0 - public_subnets     =  [IPv4Network('10.100.0.0/24'), IPv4Network('10.100.1.0/24'), IPv4Network('10.100.2.0/24')]
-      layer: 1 - private_subnets    =  [IPv4Network('10.100.3.0/24'), IPv4Network('10.100.4.0/24'), IPv4Network('10.100.5.0/24')]
-      layer: 2 - database_subnets   =  [IPv4Network('10.100.6.0/24'), IPv4Network('10.100.7.0/24'), IPv4Network('10.100.8.0/24')]
+      layer: 0 - public_subnets     =  ['10.100.0.0/24', '10.100.1.0/24', '10.100.2.0/24']
+      layer: 1 - private_subnets    =  ['10.100.3.0/24', '10.100.4.0/24', '10.100.5.0/24']
+      layer: 2 - database_subnets   =  ['10.100.6.0/24', '10.100.7.0/24', '10.100.8.0/24']
 
     $ cat examples/default.json
       {
@@ -21,13 +21,15 @@ A command line utility to calculate VPC subnets organized in layers of different
         ]
       }
 
+
     ## Example 2
     $ subnetcalc -f examples/example.json
       cidr: 10.100.128.0/18
-      layer: 0 - public_subnets     =  [IPv4Network('10.100.128.0/24'), IPv4Network('10.100.129.0/24'), IPv4Network('10.100.130.0/24')]
-      layer: 1 - private_subnets    =  [IPv4Network('10.100.136.0/21'), IPv4Network('10.100.144.0/21'), IPv4Network('10.100.152.0/21')]
-      layer: 2 - database_subnets   =  [IPv4Network('10.100.160.0/24'), IPv4Network('10.100.161.0/24'), IPv4Network('10.100.162.0/24')]
-      layer: 3 - tgw_attach_subnets =  [IPv4Network('10.100.163.0/28'), IPv4Network('10.100.163.16/28'), IPv4Network('10.100.163.32/28')]
+      layer: 0 - public_subnets     =  ['10.100.128.0/24', '10.100.129.0/24', '10.100.130.0/24']
+      layer: 1 - private_subnets    =  ['10.100.136.0/21', '10.100.144.0/21', '10.100.152.0/21']
+      layer: 2 - database_subnets   =  ['10.100.160.0/24', '10.100.161.0/24', '10.100.162.0/24']
+      layer: 3 - tgw_attach_subnets =  ['10.100.163.0/28', '10.100.163.16/28', '10.100.163.32/28']
+
 
     $ cat examples/example.json
       {
