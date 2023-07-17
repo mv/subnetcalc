@@ -7,9 +7,9 @@
 #   https://docs.python.org/3/library/ipaddress.html
 #
 
-from subnetcalc import subnets
+import subnetcalc
 
 
 if __name__ == '__main__':
 
-  subnets.run()
+  subnetcalc.cli.run()
