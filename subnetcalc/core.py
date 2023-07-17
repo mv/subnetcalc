@@ -39,8 +39,7 @@ class subnetcalc:
     for s in self.cfg['subnets']:
       print('subnet:', s)
 
-    print('')
-
+    print()
     return
 
 
@@ -133,6 +132,7 @@ class subnetcalc:
     for s in self.subnets:
       print( f"layer: {s['layer']} - {s['name']:18} = ", s['subnets'])
 
+    print()
     return
 
 
@@ -142,6 +142,7 @@ class subnetcalc:
     for s in self.subnets:
       print( f"  {s['name']:18} = ", s['subnets'], f" # layer {s['layer']}")
 
+    print()
     return
 
 
@@ -150,4 +151,5 @@ class subnetcalc:
     j = { 'cidr': self.cidr, 'subnets': self.subnets }
     print( json.dumps(j, indent=2) )
 
+    print()
     return
