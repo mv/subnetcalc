@@ -7,6 +7,7 @@
 #   https://docs.python.org/3/library/ipaddress.html
 #
 
+import sys
 import json
 import ipaddress
 
@@ -110,7 +111,12 @@ def run(filename):
   do_subnets(data)
   print()
 
+
 if __name__ == '__main__':
 
-  run('examples/default.json')
-  run('examples/example.json')
+  print( 'Argv: ', sys.argv )
+# subnets.run( sys.argv[1] )
+
+  sys.argv.pop(0)       # remove first
+  for arg in sys.argv:  # all remaining files
+    run( arg )
