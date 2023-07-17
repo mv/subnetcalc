@@ -1,12 +1,13 @@
 
 import argparse
-
-#from .core import subnetcalc
 import subnetcalc
 
 
 def run():
 
+  ##
+  ## CLI args
+  ##
   parser = argparse.ArgumentParser(
              prog='subnetcalc',
              description='Calculates VPC subnet ranges.',
@@ -29,16 +30,21 @@ def run():
     args.verbose = False
 
 
-  sub = subnetcalc.core.subnetcalc( filename=args.filename, format=args.format, verbose=args.verbose )
+  ##
+  ## Run
+  ##
+  sub = subnetcalc.core.subnetcalc(
+          filename=args.filename,
+          format=args.format,
+          verbose=args.verbose
+        )
 
   if args.verbose:
     sub.show_config()
 
   if args.format == 'json':
     sub.output_json()
-
   elif args.format == 'tf':
     sub.output_terraform()
-
   else:
     sub.output_text()

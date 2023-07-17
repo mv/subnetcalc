@@ -18,8 +18,8 @@ class subnetcalc:
     self.verbose  = verbose
 
     # populate cfg
-    self.cfg     = self.get_config()
-    self.cidr    = self.cfg['cidr']
+    self.cfg  = self.get_config()
+    self.cidr = self.cfg['cidr']
 
     # calculate subnets
     self.subnets = self.do_subnets()
@@ -48,7 +48,7 @@ class subnetcalc:
 
     results = []
 
-    cidr = self.cfg['cidr']
+    cidr = self.cidr
 
     # Process subnets
     for s in self.cfg['subnets']:
@@ -115,10 +115,9 @@ class subnetcalc:
       subnet_end = prefixes[r_end]
     # print( f'End  : {subnet_end}' )
 
-      # Output
+      # Compressed: output in 'str' format
       subs = []
       for s in subnets: subs.append( s.compressed )
-
       results.append( {'layer': layer, 'name': name, 'subnets': subs} )
 
     # end loop
