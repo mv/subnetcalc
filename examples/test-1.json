@@ -1,0 +1,15 @@
+{
+  "cidr": "10.100.128.0/17" ,
+  "subnets": [
+    { "layer": "0", "name": "layer-00", "netmask": "24", "azs": "3" },
+    { "layer": "1", "name": "layer-01", "netmask": "23", "azs": "3" },
+    { "layer": "2", "name": "layer-02", "netmask": "22", "azs": "3" },
+    { "layer": "3", "name": "layer-03", "netmask": "21", "azs": "3" },
+    { "layer": "4", "name": "layer-04", "netmask": "24", "azs": "3" },
+    { "layer": "5", "name": "layer-05", "netmask": "25", "azs": "3" },
+    { "layer": "6", "name": "layer-06", "netmask": "26", "azs": "3" },
+    { "layer": "7", "name": "layer-07", "netmask": "27", "azs": "3" },
+    { "layer": "8", "name": "layer-08", "netmask": "28", "azs": "3" },
+    { "layer": "9", "name": "layer-09", "netmask": "24", "azs": "3" }
+  ]
+}
