@@ -7,28 +7,29 @@
 #   https://docs.python.org/3/library/ipaddress.html
 #
 
-import sys
+import argparse
 import json
 import ipaddress
 
-
 def get_config(filename):
-  print('## get_config')
+# if g_verbose: print('## get_config')
   data = json.load( open(filename) )
   return data
 
 
-def show_config(data):
-  print( 'cidr:', data['cidr'] )
+def show_config(data, verbose):
+  if verbose:
+    print('## show_config')
+    print( 'cidr:', data['cidr'] )
+    for s in data['subnets']: print('subnet:', s)
+    print('')
 
-  for s in data['subnets']:
-    print('subnet:', s)
 
-
-def do_subnets(data):
-  print('## run')
+def do_subnets(data, verbose):
+  if verbose: print('## run')
 
   cidr = data['cidr']
+  print( 'cidr:', cidr )
 
   # Process subnets
   for s in data['subnets']:
@@ -105,18 +106,39 @@ def do_subnets(data):
   return # subnets
 
 
-def run(filename):
-  data = get_config(filename)
-  show_config(data)
-  do_subnets(data)
+def cli():
+
+  parser = argparse.ArgumentParser(
+             prog='subnetcalc',
+             description='Calculates VPC subnet ranges.',
+             epilog='Example: %(prog)s -f tf  config/vpc-edge.json > vpc-edge.tf'
+           )
+
+  # positional
+  parser.add_argument("filename" , help="config JSON file to be processed")
+  # optional arguments
+  parser.add_argument("-c", "--cidr", help="use given CIDR and overwrites CIDR from config JSON" )
+  parser.add_argument("-f", help="output format. Default is 'text'", default='text', choices=['text', 'json', 'tf'] )
+  parser.add_argument("-v", help="verbose output", action="store_true")
+
+  args = parser.parse_args()
+
+  if args.verbose:
+    print( 'File(s): ', args.filename )
+    print( 'Verbose: ', args.verbose )
+    print()
+  else:
+    args.verbose = False
+
+  return args
+
+
+def run():
+
+  args = cli()
+  data = get_config(args.filename)
+
+  show_config(data, args.verbose)
+  do_subnets(data, args.verbose)
+
   print()
-
-
-if __name__ == '__main__':
-
-  print( 'Argv: ', sys.argv )
-# subnets.run( sys.argv[1] )
-
-  sys.argv.pop(0)       # remove first
-  for arg in sys.argv:  # all remaining files
-    subnets.run( arg )
