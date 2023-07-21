@@ -127,6 +127,7 @@ class subnetcalc:
 
   def output_text(self):
     if self.verbose: print('## Results: text\n')
+
     print( f"cidr : {self.cidr}" )
     for s in self.subnets:
       print( f"layer: {s['layer']} - {s['name']:18} = ", s['subnets'])
@@ -157,8 +158,8 @@ class subnetcalc:
 
   def output_json(self):
     if self.verbose: print('## Results: json\n')
-    j = { 'cidr': self.cidr, 'subnets': self.subnets }
-    print( json.dumps(j, indent=2) )
 
-    print()
+    j = { 'cidr': self.cidr, 'subnets': self.subnets }
+    print( json.dumps(j, indent=2), "\n" )
+
     return
