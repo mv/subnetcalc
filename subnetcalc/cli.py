@@ -17,8 +17,8 @@ def run():
   # positional
   parser.add_argument("filename", help="config JSON file to be processed")
   # optional arguments
-  parser.add_argument("-c", "--cidr",  help="use given CIDR and overwrites CIDR from config JSON" )
-  parser.add_argument("-f", "--format", help="output format. Default is 'text'", default='text', choices=['text', 'json', 'tf'] )
+  parser.add_argument("-f", help="output format: text, json or terraform. Default is 'text'", default='text', choices=['text', 'json', 'tf'] )
+# parser.add_argument("-c", "--cidr",  help="use given CIDR and overwrites CIDR from config JSON" )
   parser.add_argument("-v", "--verbose", help="verbose output", action="store_true")
 
   args = parser.parse_args()
