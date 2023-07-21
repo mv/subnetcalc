@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 #
 # Subnets by different layer size
 #

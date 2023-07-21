@@ -2,14 +2,14 @@
 #
 # Subnets by different layer size
 #
-# Reference:
-#   https://docs.python.org/3/howto/ipaddress.html#ipaddress-howto
-#   https://docs.python.org/3/library/ipaddress.html
+# Usage:
+#   ./subnetcalc.py -h
+#   ./subnetcalc.py examples/default.json -f tf
+#   ./subnetcalc.py examples/default.json -f tf -v
 #
 
 import subnetcalc
 
 
 if __name__ == '__main__':
-
   subnetcalc.cli.run()

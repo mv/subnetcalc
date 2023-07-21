@@ -1,3 +1,10 @@
+#
+# Default library: argparse
+#
+# Reference:
+#   https://docs.python.org/3/howto/argparse.html#argparse-tutorial
+#   https://docs.python.org/3/library/argparse.html
+#
 
 import argparse
 import subnetcalc
@@ -11,7 +18,7 @@ def run():
   parser = argparse.ArgumentParser(
              prog='subnetcalc',
              description='Calculates VPC subnet ranges.',
-             epilog='Example: %(prog)s -f tf  config/vpc-edge.json > vpc-edge.tf'
+             epilog='Example: %(prog)s config/vpc-edge.json -f tf > vpc-edge.tf'
            )
 
   # positional
