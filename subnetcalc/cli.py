@@ -35,16 +35,16 @@ def run():
   ##
   sub = subnetcalc.core.subnetcalc(
           filename=args.filename,
-          format=args.format,
+          format=args.f,
           verbose=args.verbose
         )
 
   if args.verbose:
     sub.show_config()
 
-  if args.format == 'json':
+  if args.f == 'json':
     sub.output_json()
-  elif args.format == 'tf':
+  elif args.f == 'tf':
     sub.output_terraform()
   else:
     sub.output_text()
