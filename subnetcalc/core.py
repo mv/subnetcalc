@@ -16,18 +16,26 @@ class Subnetcalc:
     self.verbose  = verbose
 
     # populate cfg
-    self.cfg  = self.get_config()
-    self.cidr = self.cfg['cidr']
+    self.cfg = self.get_config()
 
     # calculate subnets
     self.subnets = self.do_subnets()
+
+    # set simple attributes: cidr, json
+    self.cidr = self.cfg['cidr']
+    self.json = json.dumps( { 'cidr': self.cidr, 'subnets': self.subnets } )
+
+
+  # as str: show simple JSON
+  def __str__(self):
+    return self.json
 
 
   def get_config(self):
     if self.verbose: print('## get_config')
 
-    data = json.load( open(self.filename) )
-    return data
+    _data = json.load( open(self.filename) )
+    return _data
 
 
   def show_config(self):
@@ -157,7 +165,7 @@ class Subnetcalc:
   def output_json(self):
     if self.verbose: print('## Results: json\n')
 
-    j = { 'cidr': self.cidr, 'subnets': self.subnets }
-    print( json.dumps(j, indent=2), "\n" )
+    json = { 'cidr': self.cidr, 'subnets': self.subnets }
+    print( json.dumps(json, indent=2), "\n" )
 
     return
