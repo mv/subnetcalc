@@ -41,7 +41,7 @@ def run():
   ##
   ## Run
   ##
-  sub = Subnetcalc(filename=args.filename, format=args.f, verbose=args.verbose)
+  sub = Subnetcalc(filename=args.filename, verbose=args.verbose)
 
   if args.verbose: sub.show_config()
 

@@ -11,9 +11,8 @@ import ipaddress
 
 class Subnetcalc:
 
-  def __init__ (self, filename, format='text', verbose=False):
+  def __init__ (self, filename, verbose=False):
     self.filename = filename
-    self.format   = format
     self.verbose  = verbose
 
     # populate cfg
