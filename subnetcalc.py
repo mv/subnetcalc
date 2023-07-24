@@ -4,8 +4,8 @@
 #
 # Usage:
 #   ./subnetcalc.py -h
-#   ./subnetcalc.py examples/default.json -f tf
-#   ./subnetcalc.py examples/default.json -f tf -v
+#   ./subnetcalc.py data/default.json -f tf
+#   ./subnetcalc.py data/default.json -f tf -v
 #
 
 import subnetcalc
