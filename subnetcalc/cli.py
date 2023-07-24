@@ -23,6 +23,7 @@ def run():
 
   # positional
   parser.add_argument("filename", help="config JSON file to be processed")
+
   # optional arguments
   parser.add_argument("-f", help="output format: text, json or terraform. Default is 'text'", default='text', choices=['text', 'json', 'tf'] )
 # parser.add_argument("-c", "--cidr",  help="use given CIDR and overwrites CIDR from config JSON" )
@@ -42,12 +43,8 @@ def run():
   ##
   sub = Subnetcalc(filename=args.filename, format=args.f, verbose=args.verbose)
 
-  if args.verbose:
-    sub.show_config()
+  if args.verbose: sub.show_config()
 
-  if args.f == 'json':
-    sub.output_json()
-  elif args.f == 'tf':
-    sub.output_terraform()
-  else:
-    sub.output_text()
+  if args.f == 'json': sub.output_json()
+  elif args.f == 'tf': sub.output_terraform()
+  else:                jsub.output_text()
