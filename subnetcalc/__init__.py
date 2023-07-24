@@ -1,3 +1,3 @@
 
-from .cli  import run
-from .core import subnetcalc
+from . import core
+from . import cli

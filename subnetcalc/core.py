@@ -9,7 +9,7 @@
 import json
 import ipaddress
 
-class subnetcalc:
+class Subnetcalc:
 
   def __init__ (self, filename, format='text', verbose=False):
     self.filename = filename
