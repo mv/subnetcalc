@@ -8,8 +8,13 @@
 #   ./subnetcalc.py data/default.json -f tf -v
 #
 
+import sys
 import subnetcalc
 
-
-if __name__ == '__main__':
+def main():
   subnetcalc.cli.run()
+  return 0
+
+# https://docs.python.org/3/library/__main__.html#packaging-considerations
+if __name__ == '__main__':
+  sys.exit( main() )
