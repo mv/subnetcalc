@@ -26,25 +26,23 @@ def run():
 
   # optional arguments
   parser.add_argument("-f", help="output format: text, json or terraform. Default is 'text'", default='text', choices=['text', 'json', 'tf'] )
-# parser.add_argument("-c", "--cidr",  help="use given CIDR and overwrites CIDR from config JSON" )
+  #arser.add_argument("-c", "--cidr",  help="use given CIDR and overwrites CIDR from config JSON" )
   parser.add_argument("-v", "--verbose", help="verbose output", action="store_true")
 
   args = parser.parse_args()
-
-  if args.verbose:
-    print( '## File   : ', args.filename )
-    print( '## Verbose: ', args.verbose )
-  else:
-    args.verbose = False
-
 
   ##
   ## Run
   ##
   sub = Subnetcalc(filename=args.filename, verbose=args.verbose)
 
-  if args.verbose: sub.show_config()
+  # Verbose stuff
+  if args.verbose:
+    print( '## File   : ', args.filename )
+    print( '## Verbose: ', args.verbose )
+    sub.show_config()
 
+  # Output
   if args.f == 'json': sub.output_json()
   elif args.f == 'tf': sub.output_terraform()
   else:                sub.output_text()
