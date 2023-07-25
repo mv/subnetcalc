@@ -48,8 +48,8 @@
 # directories
 tmp/
 log/
-.vagrant/
-__pycache__/
 
 # This project
-
+__pycache__/
+.pytest_cache
+.venv
