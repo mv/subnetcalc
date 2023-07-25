@@ -7,6 +7,8 @@
 #
 
 import argparse
+import json
+from pprint import pp
 
 import subnetcalc
 from .core import Subnetcalc
@@ -39,11 +41,19 @@ def run():
   ##
   sub = Subnetcalc(filename=args.filename, args=args)
 
-  # Verbose stuff
+  # Part 1: config
+  cfg = json.load( open(args.filename) )
+
+  # debug stuff
   if args.verbose:
-    print( '## File   : ', args.filename )
-    print( '## Verbose: ', args.verbose )
-    sub.show_config()
+    print('## File   : ', args.filename )
+    print('## Verbose: ', args.verbose )
+    print('## Config:')
+    pp(cfg, width=120)
+
+
+  # Part 2: Subnetcalc
+  sub = Subnetcalc(cfg, args)
 
   # Output
   if args.output == 'text': sub.output_text()

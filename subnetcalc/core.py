@@ -48,24 +48,6 @@ class Subnetcalc:
     return self.json
 
 
-  def get_config(self):
-    if self.verbose: print('## get_config')
-
-    _data = json.load( open(self.filename) )
-    return _data
-
-
-  def show_config(self):
-    if self.verbose: print('## show_config')
-
-    print( 'cidr:', self.cfg['cidr'] )
-    for s in self.cfg['subnets']:
-      print('subnet:', s)
-
-    print()
-    return
-
-
   def do_subnets(self):
     if self.verbose: print('## do it')
 
