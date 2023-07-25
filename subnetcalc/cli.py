@@ -47,6 +47,6 @@ def run():
     sub.show_config()
 
   # Output
-  if args.f == 'json': sub.output_json()
-  elif args.f == 'tf': sub.output_terraform()
-  else:                sub.output_text()
+  if args.output == 'text': sub.output_text()
+  elif args.output == 'tf': sub.output_terraform()
+  else:                     sub.output_json()
