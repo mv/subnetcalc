@@ -14,29 +14,24 @@ from pprint import pp
 
 class Subnetcalc:
 
-  def __init__ (self, filename, args=None):
-    self.filename = filename
-    self.args     = args
+  def __init__ (self, cfg, args=None):
+    self.cfg  = cfg
+    self.args = args
 
-    # 'debug' stuff
-    if args.verbose == None:
-      self.verbose = False
-    else:
-      self.verbose = args.verbose
+    self.cidr    = self.cfg['cidr']
+    self.verbose = False
 
-    #
-    # Part 1: Populate cfg
-    #
-    self.cfg = self.get_config()
+    # Sanity check:
+    #   'args == None': executed from tests/ suite
+    #   'args != None': executed from cli.py
+    if args == None:
+      pass
+    elif args.cidr != None:
+      self.cidr = args.cidr        # Overwrite: use 'cidr' from command-line
+    elif args.verbose != None:
+      self.verbose = args.verbose  # Debug stuff
 
-    #
-    # Part 2: Calculate subnets
-    #
-    if args.cidr == None:
-      self.cidr = self.cfg['cidr']   # Default: use from config.json
-    else:
-      self.cidr = args.cidr          # Overwrite: use from command-line
-
+    # The work: calculate subnets
     self.subnets = self.do_subnets()
 
     # 'json' as an attributes
@@ -121,7 +116,7 @@ class Subnetcalc:
       # Compressed: output in 'str' format
       subs = []
       for s in subnets: subs.append( s.compressed )
-      results.append( {'layer': layer, 'name': name, 'subnets': subs} )
+      results.append( {'layer': str(layer), 'name': name, 'subnets': subs} )
 
     # end loop
 

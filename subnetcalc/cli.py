@@ -39,7 +39,6 @@ def run():
   ##
   ## Run
   ##
-  sub = Subnetcalc(filename=args.filename, args=args)
 
   # Part 1: config
   cfg = json.load( open(args.filename) )
