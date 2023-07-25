@@ -160,20 +160,20 @@ class Subnetcalc:
   def output_terraform(self):
     if self.verbose: print('## Results: terraform\n')
 
-    output = "\n  ## Terraform output\n"
-    output =  output + f'\n  cidr = "{self.cidr}"\n\n'
+    _output = "\n  ## Terraform output\n"
+    _output =  _output + f'\n  cidr = "{self.cidr}"\n\n'
     for sub in self.subnets:
-      output = output + f"  {sub['name']:18} = [ "
-      sep    = ""
+      _output = _output + f"  {sub['name']:18} = [ "
+      _sep    = ""
       for addr in sub['subnets']:
-        addr   = f'"{addr}"'
-        output = output + f'{sep}{addr:18}'
-        sep    = ", "
+        addr    = f'"{addr}"'
+        _output = _output + f'{_sep}{addr:18}'
+        _sep    = ", "
       # end for addr
-      output = output + f" ] # layer {sub['layer']}\n"
+      _output = _output + f" ] # layer {sub['layer']}\n"
     # end for sub
 
-    print(output)
+    print(_output)
     return
 
 
