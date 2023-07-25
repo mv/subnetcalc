@@ -51,8 +51,10 @@ req-dev: ## - Pip install from requirements-dev.txt
 	pip3 install -r requirements-dev.txt
 
 
+tests:	test # alias for 'test'
+
 test:   ## - Test: pytest
-	pytest tests/ -v --color=yes #--no-header --no-summary
+	pytest tests/ -v --color=yes --no-header --no-summary
 #	coverage run --source=fundamentus -m \
 	  pytest tests/ -v --color=yes --no-header --no-summary && \
 	coverage report
