@@ -9,13 +9,20 @@
 import json
 import ipaddress
 
+from pprint import pp
+
+
 class Subnetcalc:
 
-  def __init__ (self, filename, verbose=False):
+  def __init__ (self, filename, args=None):
     self.filename = filename
-    self.verbose  = verbose
+    self.args     = args
 
-    # populate cfg
+    # 'debug' stuff
+    if args.verbose == None:
+      self.verbose = False
+    else:
+      self.verbose = args.verbose
     self.cfg = self.get_config()
 
     # calculate subnets
@@ -163,9 +170,21 @@ class Subnetcalc:
 
 
   def output_json(self):
-    if self.verbose: print('## Results: json\n')
 
-    json = { 'cidr': self.cidr, 'subnets': self.subnets }
-    print( json.dumps(json, indent=2), "\n" )
+    if self.args == None:
+      _width = 80
+    elif int(self.args.width) < 40:
+      _width = 40
+    elif int(self.args.width) > 180:
+      _width = 180
+    else:
+      _width = int(self.args.width)
+
+    if self.verbose: print(f'## Results: json. Width: {_width}\n')
+
+    _data = { 'cidr': self.cidr, 'subnets': self.subnets }
+    pp( _data, width=_width )
+
+    if self.verbose: print('-' * _width)
 
     return

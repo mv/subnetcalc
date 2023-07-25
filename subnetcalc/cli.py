@@ -28,6 +28,8 @@ def run():
   # optional arguments
   #arser.add_argument("-c", "--cidr",  help="use given CIDR and overwrites CIDR from config JSON" )
   parser.add_argument("-f",              help="output format: text, json or terraform. Default is 'text'", default='text', choices=['text', 'json', 'tf'] )
+  parser.add_argument("-o", "--output",  help="output format: json, terraform or text. Default is 'json'", default='json', choices=['json', 'tf', 'text'] )
+  parser.add_argument("-w", "--width",   help="json width between 40 and 180. Default is 80.", default='80')
   parser.add_argument("-v", "--verbose", help="verbose output", action="store_true")
   parser.add_argument("-V", "--version", help="show version",   action="version", version=subnetcalc.__version__)
 
@@ -36,7 +38,7 @@ def run():
   ##
   ## Run
   ##
-  sub = Subnetcalc(filename=args.filename, verbose=args.verbose)
+  sub = Subnetcalc(filename=args.filename, args=args)
 
   # Verbose stuff
   if args.verbose:
