@@ -56,7 +56,7 @@ class Subnetcalc:
 
 
   def show_config(self):
-    print('## show_config')
+    if self.verbose: print('## show_config')
 
     print( 'cidr:', self.cfg['cidr'] )
     for s in self.cfg['subnets']:
