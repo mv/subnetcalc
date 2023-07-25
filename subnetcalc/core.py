@@ -23,13 +23,23 @@ class Subnetcalc:
       self.verbose = False
     else:
       self.verbose = args.verbose
+
+    #
+    # Part 1: Populate cfg
+    #
     self.cfg = self.get_config()
 
-    # calculate subnets
+    #
+    # Part 2: Calculate subnets
+    #
+    if args.cidr == None:
+      self.cidr = self.cfg['cidr']   # Default: use from config.json
+    else:
+      self.cidr = args.cidr          # Overwrite: use from command-line
+
     self.subnets = self.do_subnets()
 
-    # set simple attributes: cidr, json
-    self.cidr = self.cfg['cidr']
+    # 'json' as an attributes
     self.json = json.dumps( { 'cidr': self.cidr, 'subnets': self.subnets } )
 
 
@@ -61,8 +71,6 @@ class Subnetcalc:
 
     results = []
 
-    cidr = self.cidr
-
     # Process subnets
     for s in self.cfg['subnets']:
 
@@ -72,7 +80,7 @@ class Subnetcalc:
       layer  = int( s['layer'] )
 
       # All possible subnets by this layer's netmask/prefix
-      prefixes = list( ipaddress.ip_network(cidr).subnets(new_prefix=prefix) )
+      prefixes = list( ipaddress.ip_network(self.cidr).subnets(new_prefix=prefix) )
 
       # position inside 'prefixes'
       prefix_pos = 0
