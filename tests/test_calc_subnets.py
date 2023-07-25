@@ -1,6 +1,14 @@
 
 from subnetcalc.core import Subnetcalc
 
+##
+## Scenarios: subnets
+##   - a 'subnet' operation moves from a larger netmask to a smaller one
+##   - layer 0: using default size of /24
+##   - layer 1: a larger layer
+##   - layer 2: a layer of smaller size
+##
+
 
 def generate_cfg(net1, net2, cidr=None):
     cfg = {

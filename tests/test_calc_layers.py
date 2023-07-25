@@ -1,6 +1,15 @@
 
 from subnetcalc.core import Subnetcalc
 
+##
+## Scenarios: layers
+##   - 2 successive layers of same size
+##   - layer_xx_0: first layer
+##   - layer_xx_1: second layer
+##   - second layer must continue in the same size
+##     from the last subnet of first layer
+##
+
 
 def generate_cfg(net0, net1, cidr=None):
     cfg = {
