@@ -136,3 +136,15 @@ def test_supernet_21_to_20():
     expect_2 = ['10.100.48.0/20', '10.100.64.0/20', '10.100.80.0/20'] # 'jump' by 16, restart at '10.100.32.0'
 
     assert (layer_1 == expect_1 and layer_2 == expect_2)
+
+
+def test_supernet_28_to_20():
+    sub     = Subnetcalc( generate_cfg(28, 20) )
+    layer_1 = sub.subnets[1]['subnets']
+    layer_2 = sub.subnets[2]['subnets']
+
+    expect_0 = ['10.100.0.0/24',  '10.100.1.0/24',  '10.100.2.0/24' ] # 'jump' by 1
+    expect_1 = ['10.100.3.0/28',  '10.100.3.16/28', '10.100.3.32/28'] # 'jump' by 16 in next byte, restart at '10.100.3.0'
+    expect_2 = ['10.100.16.0/20', '10.100.32.0/20', '10.100.48.0/20'] # 'jump' by 16             , restart at '10.100.16.0'
+
+    assert (layer_1 == expect_1 and layer_2 == expect_2)
