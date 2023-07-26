@@ -1,6 +1,8 @@
-
+# tests/__init__.py
+#
 # Reference:
 #   https://docs.python-guide.org/writing/structure/
+#   https://docs.pytest.org/en/7.1.x/explanation/goodpractices.html#choosing-a-test-layout-import-rules
 
 import os
 import sys
