@@ -128,14 +128,11 @@ class Subnetcalc:
       subnet_end = prefixes[r_end]
 
       # Compressed: output in 'str' format
-      subs = []
-      for s in subnets:
-        subs.append( s.compressed )
-        #subs.append( '"' + s.compressed + '"' )
+      _subs = [ s.compressed for s in subnets ]
+      results.append( {'layer': str(layer), 'name': name, 'subnets': _subs} )
 
-      results.append( {'layer': str(layer), 'name': name, 'subnets': subs} )
-
-      _res = ', '.join(subs)
+      # Logging
+      _res = ', '.join(_subs)
       logging.info( f'layer: [{layer}]. Results      : [{_res}]' )
       logging.info( f'layer: [{layer}]. Subnet end   : [{subnet_end}]' )
 
