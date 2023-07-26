@@ -129,7 +129,9 @@ class Subnetcalc:
 
       # Compressed: output in 'str' format
       subs = []
-      for s in subnets: subs.append( s.compressed )
+      for s in subnets:
+        subs.append( s.compressed )
+        #subs.append( '"' + s.compressed + '"' )
 
       results.append( {'layer': str(layer), 'name': name, 'subnets': subs} )
 
@@ -149,8 +151,8 @@ class Subnetcalc:
     _output = _output + f"\ncidr : {self.cidr}\n"
     for sub in self.subnets:
       _output = _output + f"layer: {sub['layer']} - {sub['name']:18} : ["
-      _result = ', '.join(sub['subnets'])
-      _output = _output + _result + "]\n"
+      _result = '", "'.join(sub['subnets'])
+      _output = _output + '"' + _result + '"' + "]\n"
     # end for
 
     return _output
@@ -163,8 +165,8 @@ class Subnetcalc:
     _output =  _output + f'\n  cidr = "{self.cidr}"\n\n'
     for sub in self.subnets:
       _output = _output + f"  {sub['name']:18} = [ "
-      _result = ', '.join(sub['subnets'])
-      _output = _output + _result + f" ] # layer {sub['layer']}\n"
+      _result = '", "'.join(sub['subnets'])
+      _output = _output + '"' + _result + '"' + f" ] # layer {sub['layer']}\n"
     # end for sub
 
     return _output

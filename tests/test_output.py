@@ -17,9 +17,9 @@ def test_output_tf():
 
   cidr = "10.100.0.0/16"
 
-  public_subnets     = [ "10.100.0.0/24"   , "10.100.1.0/24"   , "10.100.2.0/24"    ] # layer 0
-  private_subnets    = [ "10.100.3.0/24"   , "10.100.4.0/24"   , "10.100.5.0/24"    ] # layer 1
-  database_subnets   = [ "10.100.6.0/24"   , "10.100.7.0/24"   , "10.100.8.0/24"    ] # layer 2
+  public_subnets     = [ "10.100.0.0/24", "10.100.1.0/24", "10.100.2.0/24" ] # layer 0
+  private_subnets    = [ "10.100.3.0/24", "10.100.4.0/24", "10.100.5.0/24" ] # layer 1
+  database_subnets   = [ "10.100.6.0/24", "10.100.7.0/24", "10.100.8.0/24" ] # layer 2
 """
     sub = Subnetcalc(cfg)
     out = sub.output_terraform()
