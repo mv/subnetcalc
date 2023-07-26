@@ -8,7 +8,9 @@
 
 import json
 import ipaddress
+import logging
 import pprint as pp
+
 
 
 class Subnetcalc:
@@ -30,8 +32,11 @@ class Subnetcalc:
     elif args.verbose != None:
       self.verbose = args.verbose  # Debug stuff
 
+    logging.info( f'Using cidr:[{self.cidr}]' )
+    logging.info( f'Using verbose:[{self.verbose}]' )
+
     # The work: calculate subnets
-    self.subnets = self.do_subnets()
+    self.subnets = self._do_calc()
 
     # 'json' as an attributes
     self.json = json.dumps( { 'cidr': self.cidr, 'subnets': self.subnets } )
@@ -42,8 +47,7 @@ class Subnetcalc:
     return self.json
 
 
-  def do_subnets(self):
-    if self.verbose: print('## do it')
+  def _do_calc(self):
 
     results = []
 
@@ -67,6 +71,7 @@ class Subnetcalc:
         prefix_pos  = 0
         prefix_prev = prefix
         subnet_end  = prefixes[0]
+
       else:
         # all other layers
         prefix_prev = int( self.cfg['subnets'][ layer-1 ]['netmask'] )
@@ -81,41 +86,58 @@ class Subnetcalc:
       #   - move to the next 'supernet' block
       if prefix < prefix_prev:
 
+        logging.info( f'layer: [{layer}]. Prefix: SUPERNET' )
+
         # supernet of last defined 'subnet_end'
         supernet   = ipaddress.ip_network( subnet_end ).supernet( new_prefix = prefix)
         # use next
         prefix_pos = prefixes.index( supernet ) + 1
-     #  print( 'Supernet:', supernet )
-     #  print( 'Supernet index:', supernet_index )
+
 
       # Smaller subnet:
       #   - 'subnet_end': next subnet is placed in a prefix/netmask boundary
       #   - solution: get the same 'subnet_end' under a new prefix/netmask
       elif prefix > prefix_prev:
 
+        logging.info( f'layer: [{layer}]. Prefix: SUBNET' )
+
         # first 'prefix' after last defined 'subnet_end'
         subnet_new = list( ipaddress.ip_network( subnet_end ).subnets(new_prefix=prefix) )[0]
         prefix_pos = prefixes.index( subnet_new )
 
+
       # Same subnet size:
       #   - 'subnet_end' is the proper next subnet
       else:
+
+        logging.info( f'layer: [{layer}]. Prefix: SAME NET' )
         prefix_pos = prefixes.index( subnet_end )
 
+      # end if
+
+      logging.info( f'layer: [{layer}]. Subnet prefix: [{prefix}]' )
+      logging.info( f'layer: [{layer}]. Subnet pos   : [{prefix_pos}]' )
 
       # Get subnets by range
       r_begin = prefix_pos
       r_end   = r_begin + qtd
       subnets = prefixes[r_begin:r_end]
 
+
       # subnet_end: mark the 'last' subnet of the list to the next iteration
       subnet_end = prefixes[r_end]
-    # print( f'End  : {subnet_end}' )
 
       # Compressed: output in 'str' format
       subs = []
-      for s in subnets: subs.append( s.compressed )
+      for s in subnets:
+        subs.append( s.compressed )
+        #subs.append( '"' + s.compressed + '"' )
+
       results.append( {'layer': str(layer), 'name': name, 'subnets': subs} )
+
+      _res = ', '.join(subs)
+      logging.info( f'layer: [{layer}]. Results      : [{_res}]' )
+      logging.info( f'layer: [{layer}]. Subnet end   : [{subnet_end}]' )
 
     # end loop
 
@@ -129,14 +151,9 @@ class Subnetcalc:
     _output = _output + f"\ncidr : {self.cidr}\n"
     for sub in self.subnets:
       _output = _output + f"layer: {sub['layer']} - {sub['name']:18} : ["
-      _sep    = ""
-      for addr in sub['subnets']:
-        addr    = f'"{addr}"'
-        _output = _output + f'{_sep}{addr}'
-        _sep    = ", "
-      # end for addr
-      _output = _output + f"]\n"
-    # end for sub
+      _result = '", "'.join(sub['subnets'])
+      _output = _output + '"' + _result + '"' + "]\n"
+    # end for
 
     return _output
 
@@ -148,13 +165,8 @@ class Subnetcalc:
     _output =  _output + f'\n  cidr = "{self.cidr}"\n\n'
     for sub in self.subnets:
       _output = _output + f"  {sub['name']:18} = [ "
-      _sep    = ""
-      for addr in sub['subnets']:
-        addr    = f'"{addr}"'
-        _output = _output + f'{_sep}{addr:18}'
-        _sep    = ", "
-      # end for addr
-      _output = _output + f" ] # layer {sub['layer']}\n"
+      _result = '", "'.join(sub['subnets'])
+      _output = _output + '"' + _result + '"' + f" ] # layer {sub['layer']}\n"
     # end for sub
 
     return _output

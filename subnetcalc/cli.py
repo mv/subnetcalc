@@ -8,10 +8,12 @@
 
 import argparse
 import json
+import logging
 from pprint import pp
 
 import subnetcalc
-from .core import Subnetcalc
+from   .core    import Subnetcalc
+from   .logging import log_init
 
 
 def run(myargs=None):  # for testing...
@@ -25,16 +27,22 @@ def run(myargs=None):  # for testing...
            )
 
   # positional
-  parser.add_argument("filename",        help="config JSON file to be processed")
+  parser.add_argument("filename",         help="config JSON file to be processed")
 
   # optional arguments
-  parser.add_argument("-c", "--cidr",    help="use given CIDR and overwrites CIDR from config JSON", default=None )
-  parser.add_argument("-o", "--output",  help="output format: json, terraform or text. Default is 'json'", default='json', choices=['json', 'tf', 'text'] )
-  parser.add_argument("-w", "--width",   help="json width between 40 and 180. Default is 80.", default='80')
-  parser.add_argument("-v", "--verbose", help="verbose output", action="store_true")
-  parser.add_argument("-V", "--version", help="show version",   action="version", version=subnetcalc.__version__)
+  parser.add_argument("-c", "--cidr",     help="use given CIDR and overwrites CIDR from config JSON", default=None )
+  parser.add_argument("-o", "--output",   help="output format: json, terraform or text. Default is 'json'", default='json', choices=['json', 'tf', 'text'] )
+  parser.add_argument("-w", "--width",    help="json width between 40 and 180. Default is 80.", default='80')
+  parser.add_argument("-v", "--verbose",  help="verbose output", action="store_true", default=False)
+  parser.add_argument("-V", "--version",  help="show version",   action="version", version=subnetcalc.__version__)
+  parser.add_argument("-l", "--log",      help="log enable. Default is 'False'", action="store_true", default=False)
+  parser.add_argument("-ll","--loglevel", help="log level. Default is 'info'", default='info', choices=['info', 'debug'])
+
 
   args = parser.parse_args(myargs)
+
+  log_init(args.log, args.loglevel)
+  logging.info('Log: enabled')
 
   ##
   ## Run
@@ -48,6 +56,7 @@ def run(myargs=None):  # for testing...
   if args.verbose:
     print('## File   : ', args.filename )
     print('## Verbose: ', args.verbose )
+    print('## Logging: ', args.log )
     print('## Config:')
     pp(cfg, width=120)
 
