@@ -149,14 +149,9 @@ class Subnetcalc:
     _output = _output + f"\ncidr : {self.cidr}\n"
     for sub in self.subnets:
       _output = _output + f"layer: {sub['layer']} - {sub['name']:18} : ["
-      _sep    = ""
-      for addr in sub['subnets']:
-        addr    = f'"{addr}"'
-        _output = _output + f'{_sep}{addr}'
-        _sep    = ", "
-      # end for addr
-      _output = _output + f"]\n"
-    # end for sub
+      _result = ', '.join(sub['subnets'])
+      _output = _output + _result + "]\n"
+    # end for
 
     return _output
 
@@ -168,13 +163,8 @@ class Subnetcalc:
     _output =  _output + f'\n  cidr = "{self.cidr}"\n\n'
     for sub in self.subnets:
       _output = _output + f"  {sub['name']:18} = [ "
-      _sep    = ""
-      for addr in sub['subnets']:
-        addr    = f'"{addr}"'
-        _output = _output + f'{_sep}{addr:18}'
-        _sep    = ", "
-      # end for addr
-      _output = _output + f" ] # layer {sub['layer']}\n"
+      _result = ', '.join(sub['subnets'])
+      _output = _output + _result + f" ] # layer {sub['layer']}\n"
     # end for sub
 
     return _output
