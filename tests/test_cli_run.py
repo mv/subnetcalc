@@ -50,6 +50,18 @@ def test_run_version(capsys):
   assert re.search(pattern, result.out)
 
 
+def test_run_logging(capsys):
+  try:
+    subnetcalc.cli.run(['data/default.json','-o','text','-l','-v'])
+  except:
+    result = capsys.readouterr()
+  else:
+    result = capsys.readouterr()
+
+  pattern = "## Logging:  True"
+  assert re.search(pattern, result.out, re.M)
+
+
 def test_run_filename(capsys):
   try:
     subnetcalc.cli.run(['data/default.json'])

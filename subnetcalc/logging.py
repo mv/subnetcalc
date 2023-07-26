@@ -9,7 +9,7 @@ def log_init(log_enable=False, log_level='INFO'):
 
   if log_enable:
     logging.basicConfig( format=log_fmt, level=log_level.upper() )
-    logging.info( 'LOGLEVEL={}'.format(log_level) )
+    logging.info( f'LOGLEVEL={log_level}' )
 
   return
 
