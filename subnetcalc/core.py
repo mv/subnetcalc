@@ -36,7 +36,7 @@ class Subnetcalc:
     logging.info( f'Using verbose:[{self.verbose}]' )
 
     # The work: calculate subnets
-    self.subnets = self.do_subnets()
+    self.subnets = self._do_calc()
 
     # 'json' as an attributes
     self.json = json.dumps( { 'cidr': self.cidr, 'subnets': self.subnets } )
@@ -47,7 +47,7 @@ class Subnetcalc:
     return self.json
 
 
-  def do_subnets(self):
+  def _do_calc(self):
 
     results = []
 
