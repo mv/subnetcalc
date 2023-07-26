@@ -11,8 +11,10 @@
 import sys
 import subnetcalc
 
+
 def main():
-  subnetcalc.cli.run()
+  myargs = sys.argv[1:] # remove '0'
+  subnetcalc.cli.run(myargs)
   return 0
 
 # https://docs.python.org/3/library/__main__.html#packaging-considerations

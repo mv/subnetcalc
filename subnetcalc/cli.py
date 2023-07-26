@@ -14,7 +14,7 @@ import subnetcalc
 from .core import Subnetcalc
 
 
-def run():
+def run(myargs=None):  # for testing...
   ##
   ## CLI args
   ##
@@ -25,7 +25,7 @@ def run():
            )
 
   # positional
-  parser.add_argument("filename", help="config JSON file to be processed")
+  parser.add_argument("filename",        help="config JSON file to be processed")
 
   # optional arguments
   parser.add_argument("-c", "--cidr",    help="use given CIDR and overwrites CIDR from config JSON", default=None )
@@ -34,11 +34,12 @@ def run():
   parser.add_argument("-v", "--verbose", help="verbose output", action="store_true")
   parser.add_argument("-V", "--version", help="show version",   action="version", version=subnetcalc.__version__)
 
-  args = parser.parse_args()
+  args = parser.parse_args(myargs)
 
   ##
   ## Run
   ##
+
 
   # Part 1: config
   cfg = json.load( open(args.filename) )
@@ -55,6 +56,11 @@ def run():
   sub = Subnetcalc(cfg, args)
 
   # Output
-  if args.output == 'text': sub.output_text()
-  elif args.output == 'tf': sub.output_terraform()
-  else:                     sub.output_json()
+  if args.output == 'text':
+    print(sub.output_text())
+  elif args.output == 'tf':
+    print(sub.output_terraform())
+  else:
+    print(sub.output_json())
+
+  return
