@@ -18,3 +18,7 @@ def test_obj_json_is_valid():
     import json
     _json = json.loads(sub.json)         # str  to dict
     assert sub.json == json.dumps(_json) # dict to str
+
+def test_obj_str():
+    var = str(sub)
+    assert type(var) is str
