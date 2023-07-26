@@ -8,8 +8,7 @@
 
 import json
 import ipaddress
-
-from pprint import pp
+import pprint as pp
 
 
 class Subnetcalc:
@@ -126,12 +125,20 @@ class Subnetcalc:
   def output_text(self):
     if self.verbose: print('## Results: text\n')
 
-    print( f"cidr : {self.cidr}" )
-    for s in self.subnets:
-      print( f"layer: {s['layer']} - {s['name']:18} = ", s['subnets'])
+    _output = "\n## Text output\n"
+    _output = _output + f"\ncidr : {self.cidr}\n"
+    for sub in self.subnets:
+      _output = _output + f"layer: {sub['layer']} - {sub['name']:18} : ["
+      _sep    = ""
+      for addr in sub['subnets']:
+        addr    = f'"{addr}"'
+        _output = _output + f'{_sep}{addr}'
+        _sep    = ", "
+      # end for addr
+      _output = _output + f"]\n"
+    # end for sub
 
-    print()
-    return
+    return _output
 
 
   def output_terraform(self):
@@ -150,8 +157,7 @@ class Subnetcalc:
       _output = _output + f" ] # layer {sub['layer']}\n"
     # end for sub
 
-    print(_output)
-    return
+    return _output
 
 
   def output_json(self):
@@ -168,8 +174,11 @@ class Subnetcalc:
     if self.verbose: print(f'## Results: json. Width: {_width}\n')
 
     _data = { 'cidr': self.cidr, 'subnets': self.subnets }
-    pp( _data, width=_width )
+    _output = pp.pformat( _data, width=_width )
+    _output = _output + '\n'
 
-    if self.verbose: print('-' * _width)
+    if self.verbose:
+      _output = _output + '\n'
+      _output = _output + '-' * _width
 
-    return
+    return _output
