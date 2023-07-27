@@ -7,8 +7,8 @@ A command line utility to calculate VPC subnets organized in layers of different
 
 In a nutshell:
 * Define your `cidr` range to be used in the VPC.
-* Organize your desired subnets by netmask per amount of AZs.
-  (netmask is the size or `prefix` of each subnet)
+* Organize your desired subnets by `netmask` per amount of AZs.
+* Remember: netmask is the size or `prefix` of each subnet.
 * Use `layers` to order the sequence of allocation.
 * Use `names` in case your are using that Terraform VPC module... ;D
 
