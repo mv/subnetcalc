@@ -2,6 +2,9 @@
 
 A command line utility to calculate VPC subnets organized in layers of different sizes.
 
+![CLI example](imgs/subnetcalc.cli.1.png)
+
+
 ## Usage
 
     ## Help
