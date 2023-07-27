@@ -32,7 +32,9 @@ A command line utility to calculate VPC subnets organized in layers of different
 
 ## Examples
 
-### 1. Four layers: Public, Private, DB, TGW attach (24,21,24,28)
+### 1. Using four layers
+
+Imagine a VPC with a sequence of 4 layers: Public, Private, DB, TGW attach (24,21,24,28)
 
     ## Example 1
     $ cat data/example-1.json   # input file: desired subnets by size of netmask
@@ -84,7 +86,9 @@ A command line utility to calculate VPC subnets organized in layers of different
 
 
 
-### 2. Five layers: Public, Private, Infra, DB, TGW attach (24,21,23,24,28)
+### 2. Using five layers
+
+Now consider another VPC with a sequence of 5 layers: Public, Private, Infra, DB, TGW attach (24,21,23,24,28)
 
     ## Example 2
     $ cat data/example-2.json
@@ -140,12 +144,11 @@ Refereces for `ipaddress`:
 - https://docs.python.org/3/howto/ipaddress.html
 - https://docs.python.org/3/library/ipaddress.html
 
-A list containing `all_prefixes` for a specific `netmask`:
+As an example, this is a list containing `all_prefixes` for a specific `netmask/prefix`:
 
     $ python3
     >>> import ipaddress
     >>> all_prefixes = list( ipaddress.ip_network( '10.100.128.0/18' ).subnets( new_prefix = 21 ) )
-    >>> print(all_prefixes)
     >>> from pprint import pp
     >>> pp(all_prefixes)
     [IPv4Network('10.100.128.0/21'),
@@ -157,12 +160,14 @@ A list containing `all_prefixes` for a specific `netmask`:
      IPv4Network('10.100.176.0/21'),
      IPv4Network('10.100.184.0/21')]
 
+
 ### Troubleshooting
 
 To get into the details of a specific command run:
 
      ## Logging
      $ bin/subnetcalc data/example-1.json -l
+
      2023-07-27 10:37:35,836 [logging.log_init] INFO: LOGLEVEL=info
      2023-07-27 10:37:35,836 [cli.run] INFO: Log: enabled
      2023-07-27 10:37:35,837 [core.__init__] INFO: Using cidr:[10.100.128.0/18]
@@ -180,6 +185,7 @@ To get into the details of a specific command run:
      2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. Results      : [10.100.136.0/21,...
      2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. Subnet next  : [10.100.160.0/21]
      2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [2]. ________________________________________
+     ...
 
 
 ## Development: how can I try this?
@@ -190,16 +196,16 @@ To run locally and get into the details:
     $ git clone ...
 
     # Python stuff
-    $ make        # make default: show help for make
+    $ make              # make default: show help for make
     $ make venv
     $ source .venv/bin/activate
     $ make req-dev
-    $ make test   # if you are curious
+    $ make test         # if you are curious
 
     # Use it
     $ ls -l /data/
-    $ bin/subnet -h
-    $ bin/subnet data/default.json
+    $ bin/subnet -h     # just in case...
+    $ bin/subnet data/default.json  # Fun!
 
 
 # TODO:
