@@ -223,5 +223,12 @@ To run locally and get into the details:
     $ bin/subnet data/default.json  # Fun!
 
 
+### Develpment: did you test this stuff?
+
+Yes, sir....
+
+
+![make tests: simple](imgs/subnetcalc.make.tests.1.png)
+
 # TODO:
 Put more documentation in `docs/`
