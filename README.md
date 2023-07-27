@@ -215,7 +215,7 @@ To run locally and get into the details:
     $ make                          # make default: show help for make
     $ make venv
     $ source .venv/bin/activate
-    $ make req-dev
+    $ make req req-dev
     $ make test                     # if you are curious
 
     # Use it
