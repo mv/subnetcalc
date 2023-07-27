@@ -152,7 +152,7 @@ Now consider another VPC with a sequence of 5 layers: Public, Private, Infra, DB
 
 ## How is this calculated?
 
-By using Python `ipaddress` standard libray is possible to allocate successive `prefixes` by different sizes.
+By using Python `ipaddress` standard library is possible to allocate successive `prefixes` by different sizes.
 
 As an example, this is a list containing `all_prefixes` for a specific `netmask/prefix`:
 
@@ -226,7 +226,7 @@ To run locally and get into the details:
 
 ### Develpment: did you test this stuff?
 
-Yes, sir....
+Yes, sir...!
 
 
 ![make tests: simple](imgs/subnetcalc.make.tests.1.png)
