@@ -209,6 +209,7 @@ To run locally and get into the details:
 
     # Git stuff
     $ git clone ...
+    $ git checkout release          # what is 'new' before next release
 
     # Python stuff
     $ make                          # make default: show help for make
