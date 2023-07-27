@@ -140,10 +140,6 @@ Now consider another VPC with a sequence of 5 layers: Public, Private, Infra, DB
 
 By using Python `ipaddress` standard libray is possible to allocate successive `prefixes` by different sizes.
 
-Refereces for `ipaddress`:
-- https://docs.python.org/3/howto/ipaddress.html
-- https://docs.python.org/3/library/ipaddress.html
-
 As an example, this is a list containing `all_prefixes` for a specific `netmask/prefix`:
 
     $ python3
@@ -159,6 +155,11 @@ As an example, this is a list containing `all_prefixes` for a specific `netmask/
      IPv4Network('10.100.168.0/21'),
      IPv4Network('10.100.176.0/21'),
      IPv4Network('10.100.184.0/21')]
+
+
+Refereces for `ipaddress`:
+- https://docs.python.org/3/howto/ipaddress.html
+- https://docs.python.org/3/library/ipaddress.html
 
 
 ### Troubleshooting
@@ -196,15 +197,15 @@ To run locally and get into the details:
     $ git clone ...
 
     # Python stuff
-    $ make              # make default: show help for make
+    $ make                          # make default: show help for make
     $ make venv
     $ source .venv/bin/activate
     $ make req-dev
-    $ make test         # if you are curious
+    $ make test                     # if you are curious
 
     # Use it
-    $ ls -l /data/
-    $ bin/subnet -h     # just in case...
+    $ ls -l /data/                  # sample JSON files
+    $ bin/subnet -h                 # just in case...
     $ bin/subnet data/default.json  # Fun!
 
 
