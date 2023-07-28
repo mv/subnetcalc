@@ -31,53 +31,6 @@ def generate_cfg(net1, net2, cidr=None):
 #   https://www.davidc.net/sites/default/subnets/subnets.html?network=10.100.0.0&mask=24&division=31.f4627231
 #
 
-def test_subnet_24_to_25():
-    sub     = Subnetcalc( generate_cfg(24, 25) )
-    layer_1 = sub.subnets[1]['subnets']
-    layer_2 = sub.subnets[2]['subnets']
-
-    expect_0 = ['10.100.0.0/24', '10.100.1.0/24',   '10.100.2.0/24']    # 'jump' by 1
-    expect_1 = ['10.100.3.0/24', '10.100.4.0/24',   '10.100.5.0/24']    # 'jump' by 1
-    expect_2 = ['10.100.6.0/25', '10.100.6.128/25', '10.100.7.0/25']    # 'jump' by 128 in next byte, restart at '10.100.3.0'
-
-    assert (layer_1 == expect_1 and layer_2 == expect_2)
-
-
-def test_subnet_24_to_26():
-    sub     = Subnetcalc( generate_cfg(24, 26) )
-    layer_1 = sub.subnets[1]['subnets']
-    layer_2 = sub.subnets[2]['subnets']
-
-    expect_0 = ['10.100.0.0/24', '10.100.1.0/24',  '10.100.2.0/24' ]    # 'jump' by 1
-    expect_1 = ['10.100.3.0/24', '10.100.4.0/24',  '10.100.5.0/24' ]    # 'jump' by 1
-    expect_2 = ['10.100.6.0/26', '10.100.6.64/26', '10.100.6.128/26']   # 'jump' by 64 in the next byte, restart at '10.100.3.0'
-
-    assert (layer_1 == expect_1 and layer_2 == expect_2)
-
-
-def test_subnet_24_to_27():
-    sub     = Subnetcalc( generate_cfg(24, 27) )
-    layer_1 = sub.subnets[1]['subnets']
-    layer_2 = sub.subnets[2]['subnets']
-
-    expect_0 = ['10.100.0.0/24', '10.100.1.0/24',  '10.100.2.0/24' ]   # 'jump' by 1
-    expect_1 = ['10.100.3.0/24', '10.100.4.0/24',  '10.100.5.0/24' ]   # 'jump' by 1
-    expect_2 = ['10.100.6.0/27', '10.100.6.32/27', '10.100.6.64/27']   # 'jump' by 32 in the next byte, restart at '10.100.3.0'
-
-    assert (layer_1 == expect_1 and layer_2 == expect_2)
-
-def test_subnet_24_to_28():
-    sub     = Subnetcalc( generate_cfg(24, 28) )
-    layer_1 = sub.subnets[1]['subnets']
-    layer_2 = sub.subnets[2]['subnets']
-
-    expect_0 = ['10.100.0.0/24', '10.100.1.0/24',  '10.100.2.0/24' ]   # 'jump' by 1
-    expect_1 = ['10.100.3.0/24', '10.100.4.0/24',  '10.100.5.0/24' ]   # 'jump' by 1
-    expect_2 = ['10.100.6.0/28', '10.100.6.16/28', '10.100.6.32/28']   # 'jump' by 16 in the next byte, restart at '10.100.3.0'
-
-    assert (layer_1 == expect_1 and layer_2 == expect_2)
-
-
 def test_subnet_23_to_24():
     sub     = Subnetcalc( generate_cfg(23, 24) )
     layer_1 = sub.subnets[1]['subnets']
@@ -130,5 +83,53 @@ def test_subnet_20_to_28():
     expect_0 = ['10.100.0.0/24', '10.100.1.0/24',  '10.100.2.0/24'  ]  # 'jump' by 1
     expect_1 = ['10.100.16.0/20','10.100.32.0/20', '10.100.48.0/20' ]  # 'jump' by 16, restart at '10.100.16.0'
     expect_2 = ['10.100.64.0/28','10.100.64.16/28','10.100.64.32/28']  # 'jump' by 1,  restart at '10.100.64.0'
+
+    assert (layer_1 == expect_1 and layer_2 == expect_2)
+
+
+
+def test_subnet_24_to_25():
+    sub     = Subnetcalc( generate_cfg(24, 25) )
+    layer_1 = sub.subnets[1]['subnets']
+    layer_2 = sub.subnets[2]['subnets']
+
+    expect_0 = ['10.100.0.0/24', '10.100.1.0/24',   '10.100.2.0/24']    # 'jump' by 1
+    expect_1 = ['10.100.3.0/24', '10.100.4.0/24',   '10.100.5.0/24']    # 'jump' by 1
+    expect_2 = ['10.100.6.0/25', '10.100.6.128/25', '10.100.7.0/25']    # 'jump' by 128 in next byte, restart at '10.100.3.0'
+
+    assert (layer_1 == expect_1 and layer_2 == expect_2)
+
+
+def test_subnet_24_to_26():
+    sub     = Subnetcalc( generate_cfg(24, 26) )
+    layer_1 = sub.subnets[1]['subnets']
+    layer_2 = sub.subnets[2]['subnets']
+
+    expect_0 = ['10.100.0.0/24', '10.100.1.0/24',  '10.100.2.0/24' ]    # 'jump' by 1
+    expect_1 = ['10.100.3.0/24', '10.100.4.0/24',  '10.100.5.0/24' ]    # 'jump' by 1
+    expect_2 = ['10.100.6.0/26', '10.100.6.64/26', '10.100.6.128/26']   # 'jump' by 64 in the next byte, restart at '10.100.3.0'
+
+    assert (layer_1 == expect_1 and layer_2 == expect_2)
+
+
+def test_subnet_24_to_27():
+    sub     = Subnetcalc( generate_cfg(24, 27) )
+    layer_1 = sub.subnets[1]['subnets']
+    layer_2 = sub.subnets[2]['subnets']
+
+    expect_0 = ['10.100.0.0/24', '10.100.1.0/24',  '10.100.2.0/24' ]   # 'jump' by 1
+    expect_1 = ['10.100.3.0/24', '10.100.4.0/24',  '10.100.5.0/24' ]   # 'jump' by 1
+    expect_2 = ['10.100.6.0/27', '10.100.6.32/27', '10.100.6.64/27']   # 'jump' by 32 in the next byte, restart at '10.100.3.0'
+
+    assert (layer_1 == expect_1 and layer_2 == expect_2)
+
+def test_subnet_24_to_28():
+    sub     = Subnetcalc( generate_cfg(24, 28) )
+    layer_1 = sub.subnets[1]['subnets']
+    layer_2 = sub.subnets[2]['subnets']
+
+    expect_0 = ['10.100.0.0/24', '10.100.1.0/24',  '10.100.2.0/24' ]   # 'jump' by 1
+    expect_1 = ['10.100.3.0/24', '10.100.4.0/24',  '10.100.5.0/24' ]   # 'jump' by 1
+    expect_2 = ['10.100.6.0/28', '10.100.6.16/28', '10.100.6.32/28']   # 'jump' by 16 in the next byte, restart at '10.100.3.0'
 
     assert (layer_1 == expect_1 and layer_2 == expect_2)
