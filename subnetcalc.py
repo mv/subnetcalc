@@ -9,7 +9,8 @@
 #
 
 import sys
-import subnetcalc
+import json
+import ipaddress
 
 
 def main():
@@ -17,6 +18,12 @@ def main():
   subnetcalc.cli.run(myargs)
   return 0
 
-# https://docs.python.org/3/library/__main__.html#packaging-considerations
+
 if __name__ == '__main__':
-  sys.exit( main() )
+
+  print( 'Argv: ', sys.argv )
+# subnets.run( sys.argv[1] )
+
+  sys.argv.pop(0)       # remove first
+  for arg in sys.argv:  # all remaining files
+    run( arg )
