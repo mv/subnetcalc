@@ -18,14 +18,19 @@ def test_obj_cidr_is_defined():
 def test_obj_region_is_defined():
     assert sub.region == 'us-east-1'
 
+def test_obj_cfg_is_dict():
+    assert type(sub.cfg) is dict
+
 def test_obj_azs_is_list():
     assert sub.azs ==  ['us-east-1a', 'us-east-1b', 'us-east-1c']
+
+def test_obj_subnets_is_list():
+    assert type(sub.subnets) is list
 
 def test_obj_json_is_valid():
     import json
     _json = json.loads(sub.json)         # str  to dict
     assert sub.json == json.dumps(_json) # dict to str
-
 
 def test_obj_str():
     var = str(sub)
