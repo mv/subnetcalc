@@ -180,37 +180,17 @@ As an example, this is a list containing `all_prefixes` for a specific `netmask/
      IPv4Network('10.100.176.0/21'),
      IPv4Network('10.100.184.0/21')]
 
+For more details see [this document](docs/subnetcalc.md).
+
 
 Refereces for `ipaddress`:
 - https://docs.python.org/3/howto/ipaddress.html
 - https://docs.python.org/3/library/ipaddress.html
 
 
-### Troubleshooting
+## Troubleshooting
 
-To get into the details of a specific command run:
-
-     ## Logging
-     $ bin/subnetcalc data/example-1.json -l
-
-     2023-07-27 10:37:35,836 [logging.log_init] INFO: LOGLEVEL=info
-     2023-07-27 10:37:35,836 [cli.run] INFO: Log: enabled
-     2023-07-27 10:37:35,837 [core.__init__] INFO: Using cidr:[10.100.128.0/18]
-     2023-07-27 10:37:35,837 [core.__init__] INFO: Using verbose:[False]
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. ________________________________________
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. _all_prefixes: [10.100.128.0/24,...
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. Layer        : SAME NET: /24 to /24
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. Prefix pos   : [0]
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. Results      : [10.100.128.0/24,...
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. Subnet next  : [10.100.131.0/24]
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. ________________________________________
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. _all_prefixes: [10.100.128.0/21,...
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. Layer        : SUPERNET: /24 to /21
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. Prefix pos   : [1]
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. Results      : [10.100.136.0/21,...
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. Subnet next  : [10.100.160.0/21]
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [2]. ________________________________________
-     ...
+For more details see [this document](docs/subnetcalc.md).
 
 
 ## Development: how can I try this?
@@ -240,6 +220,3 @@ Yes, sir...!
 
 
 ![make tests: simple](imgs/subnetcalc.make.tests.1.png)
-
-# TODO:
-Put more documentation in `docs/`
