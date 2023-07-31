@@ -15,7 +15,7 @@ When all layers have the same prefix size, subnet allocation is easy and defined
 
 ## Operation `SAMENET`
 
-Calculation is done by sequentially allocating subnets, and marking a `subnet_next` as an entry point for the next `layer` to be allocated.
+Calculation is done by sequentially allocating subnets of `/24` size, and marking a `subnet_next` as an entry point for the next `layer` to be allocated.
 
 
 ![Oper samenet](../imgs/subnetcalc.operation.samenet.1.png)

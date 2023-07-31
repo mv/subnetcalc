@@ -56,11 +56,14 @@ class Subnetcalc:
 
   def _do_azs(self):
 
-    # transverse all given AZs and get the greatest of them
+    # transverse all given 'azs' values and get the greatest from them
     max_azs = max( [ int(s['azs']) for s in self.cfg['subnets'] ] )
 
     _suf = 'abcdefghijklmnopqrstuvwxyz'
     _azs = [ f'{self.region}{_suf[i]}' for i in range(0, max_azs) ]
+
+    logging.info( f"Region/AZs: '{self.region}'" )
+    logging.info( f'Region/AZs:{_azs}' )
 
     return _azs
 
