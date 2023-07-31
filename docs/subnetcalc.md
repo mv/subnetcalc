@@ -3,7 +3,7 @@
 
 A given `cidr` can be subdivided into different prefixes: `/24`, `/23`, `/22` and so on.
 
-Each configuration file will define `layers` that will translate into a number of subnets of the same size or prefix. In most simple configurations, every `layer` of subnets in a VPC have the same size of `/24`.
+Each configuration file will define `layers` that will translate into a number of subnets of the some size or prefix. In most simple configurations, every `layer` of subnets in a VPC have the same size of `/24`.
 
 ![default](../imgs/subnetcalc.operation.1.png)
 
