@@ -55,91 +55,92 @@ class Subnetcalc:
     for s in self.cfg['subnets']:
 
       name   = s['name']
+      layer  = int( s['layer'] )
       prefix = int( s['netmask'] )
       qtd    = int( s['azs'] )
-      layer  = int( s['layer'] )
 
       # All prefixes 'divided' by this layer's netmask/prefix
-      prefixes = list( ipaddress.ip_network(self.cidr).subnets(new_prefix=prefix) )
+      layer_prefixes = list( ipaddress.ip_network(self.cidr).subnets(new_prefix=prefix) )
+
+      index_curr = 0
 
       # Format into 'str' before logging
-      logging.info( f'layer: [{layer}]. ' + '_' * 40 )
-      _prefixes = [ p.compressed for p in prefixes ]
+      _prefixes = [ p.compressed for p in layer_prefixes ]
       _log_msg  = ', '.join( _prefixes[0:4] )
-      logging.info( f'layer: [{layer}]. _all_prefixes: [{_log_msg}...' )
+      logging.info( f'layer: [{layer}]. ' + '_' * 40 )
+      logging.info( f'layer: [{layer}]. Layer_prefx: [{_log_msg}...' )
 
-      # position inside 'prefixes'
-      prefix_pos = 0
-
-      # first layer
+      # first layer/first time
       if layer == 0:
-        # First subnet for this layer
-        prefix_pos  = 0
+        # position inside 'prefixes'
+        index_curr  = 0
         prefix_prev = prefix
-        subnet_next = prefixes[0]
-
-      else:
-        # all other layers: get previous prefix
-        prefix_prev = int( self.cfg['subnets'][ layer-1 ]['netmask'] )
-
+        subnet_next = layer_prefixes[0]
       # end if
 
-      ## Verify boundaries between layers:
+
+      ## 'Operations' between layers:
       ##   - supernet: when the next layer is larger  - prev=/24 and next=/21
       ##   - subnet:   when the next layer is smaller - prev=/21 and next=/24
       ##   - else:     when netmask is the same between layers
 
       if prefix < prefix_prev:
+        logging.info( f'layer: [{layer}]. Oper       : SUPERNET: /{prefix_prev} to /{prefix}' )
+
         # Larger subnet:
         #   - considers that the previous 'subnet' is fully used to avoid overlap
         #   - move to the next 'supernet' block
 
-        logging.info( f'layer: [{layer}]. Layer        : SUPERNET: /{prefix_prev} to /{prefix}' )
-
         # supernet of last defined 'subnet_next'
-        supernet   = ipaddress.ip_network( subnet_next ).supernet( new_prefix = prefix)
-        # use next
-        prefix_pos = prefixes.index( supernet ) + 1
+        supernet_new = ipaddress.ip_network( subnet_next ).supernet( new_prefix = prefix)
+        index_curr   = layer_prefixes.index( supernet_new ) + 1
 
 
       elif prefix > prefix_prev:
+        logging.info( f'layer: [{layer}]. Oper       : SUBNET: /{prefix_prev} to /{prefix}' )
+
         # Smaller subnet:
         #   - 'subnet_next': next subnet is placed in a prefix/netmask boundary
         #   - solution: get the same 'subnet_next' under a new prefix/netmask
 
-        logging.info( f'layer: [{layer}]. Layer        : SUBNET: /{prefix_prev} to /{prefix}' )
-
         # first 'prefix' after last defined 'subnet_next'
         subnet_new = list( ipaddress.ip_network( subnet_next ).subnets(new_prefix=prefix) )[0]
-        prefix_pos = prefixes.index( subnet_new )
+        index_curr = layer_prefixes.index( subnet_new )
 
 
       else:
+        logging.info( f'layer: [{layer}]. Oper       : SAME NET: /{prefix_prev} to /{prefix}' )
+
         # Same subnet size:
-        #   - 'subnet_next' is the proper next subnet
-        logging.info( f'layer: [{layer}]. Layer        : SAME NET: /{prefix_prev} to /{prefix}' )
-        prefix_pos = prefixes.index( subnet_next )
+        #   - 'subnet_next' is the subnet to be used now
+        subnet_new = subnet_next
+        index_curr = layer_prefixes.index( subnet_new )
+
 
       # end if
 
-      logging.info( f'layer: [{layer}]. Prefix pos   : [{prefix_pos}]' )
+      logging.info( f'layer: [{layer}]. Index curr : [{index_curr}]' )
 
-      # Get subnets by range
-      r_begin = prefix_pos
-      r_end   = r_begin + qtd
-      subnets = prefixes[r_begin:r_end]
+      ##
+      ## Get subnets for this layer
+      ##
+      r_begin = index_curr
+      r_end   = index_curr + qtd
+
+      layer_subnets = layer_prefixes[r_begin:r_end]  # ranges
 
       # subnet_next: mark the 'last' subnet of the list to the next iteration
-      subnet_next = prefixes[r_end]
+      subnet_next = layer_prefixes[r_end]
+      prefix_prev = prefix
 
       # Compressed: output in 'str' format
-      _subs = [ s.compressed for s in subnets ]
+      _subs = [ s.compressed for s in layer_subnets ]
       results.append( {'layer': str(layer), 'name': name, 'subnets': _subs} )
 
       # Logging
-      _res = ', '.join(_subs)
-      logging.info( f'layer: [{layer}]. Results      : [{_res}]' )
-      logging.info( f'layer: [{layer}]. Subnet next  : [{subnet_next}]' )
+      _log_msg = ', '.join(_subs)
+      logging.info( f'layer: [{layer}]. Results    : [{_log_msg}]' )
+      logging.info( f'layer: [{layer}]. Subnet next: [{subnet_next}]' )
 
     # end loop
 
