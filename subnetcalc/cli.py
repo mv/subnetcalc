@@ -31,7 +31,7 @@ def run(myargs=None):  # for testing...
 
   # optional arguments
   parser.add_argument("-c", "--cidr",     help="use given CIDR and overwrites CIDR from config JSON", default=None )
-  parser.add_argument("-r", "--region",   help="use given Region and overwrites Region from config JSON", default=None )
+  parser.add_argument("-r", "--region",   help="use given REGION and overwrites REGION from config JSON", default=None )
   parser.add_argument("-o", "--output",   help="output format: json, terraform or text. Default is 'json'", default='json', choices=['json', 'tf', 'text'] )
   parser.add_argument("-w", "--width",    help="json width between 40 and 180. Default is 80.", default='80')
   parser.add_argument("-v", "--verbose",  help="verbose output", action="store_true", default=False)
