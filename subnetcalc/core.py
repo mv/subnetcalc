@@ -150,12 +150,12 @@ class Subnetcalc:
   def output_text(self):
     if self.verbose: print('## Results: text\n')
 
-    _output = "\n## Text output\n"
-    _output = _output + f"\ncidr : {self.cidr}\n"
+    _output =  "\n## Text output\n"
+    _output += f"\ncidr : {self.cidr}\n"
     for sub in self.subnets:
-      _output = _output + f"layer: {sub['layer']} - {sub['name']:18} : ["
-      _result = '", "'.join(sub['subnets'])
-      _output = _output + '"' + _result + '"' + "]\n"
+      _output += f"layer: {sub['layer']} - {sub['name']:18} : ["
+      _output += '"' + '", "'.join(sub['subnets'])
+      _output += '"' + "]\n"
     # end for
 
     return _output
@@ -165,11 +165,11 @@ class Subnetcalc:
     if self.verbose: print('## Results: terraform\n')
 
     _output = "\n  ## Terraform output\n"
-    _output =  _output + f'\n  cidr = "{self.cidr}"\n\n'
+    _output += f'\n  cidr = "{self.cidr}"\n\n'
     for sub in self.subnets:
-      _output = _output + f"  {sub['name']:18} = [ "
-      _result = '", "'.join(sub['subnets'])
-      _output = _output + '"' + _result + '"' + f" ] # layer {sub['layer']}\n"
+      _output += f"  {sub['name']:18} = [ "
+      _output += '"' + '", "'.join(sub['subnets'])
+      _output += '"' + f" ] # layer {sub['layer']}\n"
     # end for sub
 
     return _output
@@ -189,11 +189,10 @@ class Subnetcalc:
     if self.verbose: print(f'## Results: json. Width: {_width}\n')
 
     _data = { 'cidr': self.cidr, 'subnets': self.subnets }
-    _output = pp.pformat( _data, width=_width )
-    _output = _output + '\n'
+    _output = pp.pformat( _data, width=_width ) + '\n'
 
     if self.verbose:
-      _output = _output + '\n'
-      _output = _output + '-' * _width
+      _output += '\n'
+      _output += '-' * _width
 
     return _output
