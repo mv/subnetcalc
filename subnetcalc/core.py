@@ -20,6 +20,7 @@ class Subnetcalc:
     self.args = args
 
     self.cidr    = self.cfg['cidr']
+    self.region  = self.cfg['region']
     self.verbose = False
 
     # Sanity check:
@@ -29,22 +30,39 @@ class Subnetcalc:
       pass
     elif args.cidr != None:
       self.cidr = args.cidr        # Overwrite: use 'cidr' from command-line
+    elif args.region != None:
+      self.region = args.region    # Overwrite: use 'region' from command-line
     elif args.verbose != None:
       self.verbose = args.verbose  # Debug stuff
 
     logging.info( f'Using cidr:[{self.cidr}]' )
+    logging.info( f'Using region:[{self.region}]' )
     logging.info( f'Using verbose:[{self.verbose}]' )
 
     # The work: calculate subnets
     self.subnets = self._do_calc()
 
+    # Expand AZs: to be used by TF output
+    self.azs = self._do_azs()
+
     # 'json' as an attributes
-    self.json = json.dumps( { 'cidr': self.cidr, 'subnets': self.subnets } )
+    self.json = json.dumps( { 'cidr': self.cidr, 'azs': self.azs, 'subnets': self.subnets } )
 
 
   # as str: show simple JSON
   def __str__(self):
     return self.json
+
+
+  def _do_azs(self):
+
+    # transverse all given AZs and get the greatest of them
+    max_azs = max( [ int(s['azs']) for s in self.cfg['subnets'] ] )
+
+    _suf = 'abcdefghijklmnopqrstuvwxyz'
+    _azs = [ f'{self.region}{_suf[i]}' for i in range(0, max_azs) ]
+
+    return _azs
 
 
   def _do_calc(self):
@@ -152,6 +170,11 @@ class Subnetcalc:
 
     _output =  "\n## Text output\n"
     _output += f"\ncidr : {self.cidr}\n"
+
+    _output += 'azs  : ['
+    _output += '"' + '", "'.join(self.azs)
+    _output += '"]\n'
+
     for sub in self.subnets:
       _output += f"layer: {sub['layer']} - {sub['name']:18} : ["
       _output += '"' + '", "'.join(sub['subnets'])
@@ -165,7 +188,12 @@ class Subnetcalc:
     if self.verbose: print('## Results: terraform\n')
 
     _output = "\n  ## Terraform output\n"
-    _output += f'\n  cidr = "{self.cidr}"\n\n'
+    _output += f'\n  cidr = "{self.cidr}"\n'
+
+    _output += '  azs  = ['
+    _output += '"' + '", "'.join(self.azs)
+    _output += '"]\n\n'
+
     for sub in self.subnets:
       _output += f"  {sub['name']:18} = [ "
       _output += '"' + '", "'.join(sub['subnets'])
@@ -188,8 +216,11 @@ class Subnetcalc:
 
     if self.verbose: print(f'## Results: json. Width: {_width}\n')
 
-    _data = { 'cidr': self.cidr, 'subnets': self.subnets }
-    _output = pp.pformat( _data, width=_width ) + '\n'
+    _data = { 'cidr': self.cidr,
+              'region': self.region,
+              'azs': self.azs,
+              'subnets': self.subnets }
+    _output = pp.pformat( _data, width=_width, sort_dicts=False ) + '\n'
 
     if self.verbose:
       _output += '\n'

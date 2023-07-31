@@ -86,6 +86,19 @@ def test_run_filename_cidr(capsys):
   assert re.search(pattern, result.out, re.M)
 
 
+def test_run_filename_region(capsys):
+  try:
+    subnetcalc.cli.run(['data/default.json','-v','-o','text','-r','ap-north-1'])
+  except:
+    result = capsys.readouterr()
+  else:
+    result = capsys.readouterr()
+
+  # at least one expected az
+  pattern = '"ap-north-1a"'
+  assert re.search(pattern, result.out, re.M)
+
+
 def test_run_filename_verbose_text(capsys):
   try:
     subnetcalc.cli.run(['data/default.json','-v','-o','text'])
