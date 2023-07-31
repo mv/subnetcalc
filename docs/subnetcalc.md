@@ -22,22 +22,22 @@ Calculation is done by sequentially allocating subnets, and marking a `subnet_ne
 
 ## Operation `SUPERNET`
 
-When the next `layer` has a prefix size larger than the previous one, a `supernet` operation must be done.
+When the next `layer` has a prefix size larger than the previous one, a `supernet` operation must be done. In this example, from `/24` to `/22`
 
-In this case, `subnet_next` is the marker that will be used to calculate the equivalent position under the new prefix to be used. This new position is the `supernet` of `subnet_next`.
+In this case, `subnet_next` is the marker that will be used to calculate the equivalent position under the new `/22` prefix to be used. This new position is the `supernet` of `subnet_next`.
 
-Doing a `supernet + 1` will position to the next free available subnet in the new `layer`. After the allocation is done, `subnet_next` is moved to the end of the `layer`.
+Doing a `supernet + 1` will position to the next free available subnet in the new `layer`. After the allocation is done, `subnet_next` is moved to the end of the `/22` `layer`.
 
 
 ![Oper supernet](../imgs/subnetcalc.operation.supernet.1.png)
 
 ## Operation `SUBNET`
 
-Following the same approach, when the next `layer` has a prefix size smaller than the previous one, a `subnet` operation must be done.
+Following the same approach, when the next `layer` has a prefix size smaller than the previous one, a `subnet` operation must be done. In this example, from `/24` to `/26`.
 
 In this case, `subnet_next` is the marker that will be used to calculate the new prefix to be used.
 
-Because `subnet_next` is the next available, it is ready for allocation under the new prefix. After allocation is done, `subnet_next` is moved to the end of the `layer`.
+Because `subnet_next` is the already available, it is ready for allocation under the new `/26` prefix. After allocation is done, `subnet_next` is moved to the end of the `/26` `layer`.
 
 ![Oper subnet](../imgs/subnetcalc.operation.subnet.1.png)
 
