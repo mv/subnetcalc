@@ -12,7 +12,6 @@ import logging
 import pprint as pp
 
 
-
 class Subnetcalc:
 
   def __init__ (self, cfg, args=None):
@@ -156,12 +155,14 @@ class Subnetcalc:
 
       # Compressed: output in 'str' format
       _subs = [ s.compressed for s in layer_subnets ]
-      results.append( {'layer': str(layer), 'name': name, 'subnets': _subs} )
 
       # Logging
       _log_msg = ', '.join(_subs)
       logging.info( f'layer: [{layer}]. Results    : [{_log_msg}]' )
       logging.info( f'layer: [{layer}]. Subnet next: [{subnet_next}]' )
+
+      # Final results for this layer
+      results.append( {'layer': str(layer), 'name': name, 'subnets': _subs} )
 
     # end loop
 
