@@ -1,5 +1,6 @@
 {
   "cidr": "10.100.128.0/18" ,
+  "region": "us-west-1",
   "subnets": [
     { "layer": "0", "name": "public_subnets",     "netmask": "24", "azs": "3" },
     { "layer": "1", "name": "private_subnets",    "netmask": "21", "azs": "3" },

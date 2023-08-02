@@ -1,5 +1,6 @@
 {
   "cidr": "10.100.128.0/17" ,
+  "region": "sa-east-1",
   "subnets": [
     { "layer": "0", "name": "layer-00", "netmask": "24", "azs": "3" },
     { "layer": "1", "name": "layer-01", "netmask": "28", "azs": "3" },

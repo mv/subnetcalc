@@ -14,6 +14,7 @@ from subnetcalc.core import Subnetcalc
 def generate_cfg(net0, net1, cidr=None):
     cfg = {
      'cidr': '10.100.0.0/16',
+     'region': 'us-east-1',
      'subnets': [{'layer': '0', 'name': 'layer_0', 'netmask': '24', 'azs': '3'},
                  {'layer': '1', 'name': 'layer_1', 'netmask': '24', 'azs': '3'}]
     }

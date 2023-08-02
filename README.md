@@ -2,7 +2,7 @@
 
 A command line utility to calculate VPC subnets organized in layers of different sizes.
 
-![CLI example](imgs/subnetcalc.cli.1.png)
+![CLI example](imgs/subnetcalc.cli.2.png)
 
 
 In a nutshell:
@@ -13,15 +13,52 @@ In a nutshell:
 * Use `names` in case your are using that Terraform VPC module... ;D
 
 
-![CLI example explained](imgs/subnetcalc.cli.1.explained.png)
+![CLI example explained](imgs/subnetcalc.cli.2.explained.png)
+
+
+## Installation
+
+Using Python `pip install`:
+
+    ## Download latest version by 'TAG NAME'
+    $ gh release --repo pismo/pismo-subnetcalc list
+
+    TITLE            TYPE    TAG NAME  PUBLISHED
+    Version: v0.2.0  Latest  v0.2.0    about 6 minutes ago
+
+    $ gh release --repo pismo/pismo-subnetcalc download v0.2.0
+    $ pip3 install subnetcalc-0.2.0.tar.gz
+    $ subnetcalc -V
+    0.2.0
+
+
+The command `gh` is the GitHub command-line tool and can be installed via `brew`:
+
+    $ brew install gh
+    $ gh --version
+    gh version 2.32.0 (2023-07-11)
+    https://github.com/cli/cli/releases/tag/v2.32.0
+
+
 
 
 ## Usage
 
+Depending on the installation `subnetcalc` can be used from the following paths:
+
+    ## Using from the local git clone
+    $ bin/subnetcalc -V
+
+    ## Using from installed 'pip'
+    $ subnetcalc -V
+
+
+Help options:
+
     ## Help
 
     $ bin/subnetcalc -h
-    usage: subnetcalc [-h] [-c CIDR] [-o {json,tf,text}] [-w WIDTH] [-v] [-V] [-l] [-ll {info,debug}] filename
+    usage: subnetcalc [-h] [-c CIDR] [-r REGION] [-o {json,tf,text}] [-w WIDTH] [-v] [-V] [-l] [-ll {info,debug}] filename
 
     Calculates VPC subnet ranges.
 
@@ -31,6 +68,8 @@ In a nutshell:
     options:
       -h, --help            show this help message and exit
       -c CIDR, --cidr CIDR  use given CIDR and overwrites CIDR from config JSON
+      -r REGION, --region REGION
+                            use given REGION and overwrites REGION from config JSON
       -o {json,tf,text}, --output {json,tf,text}
                             output format: json, terraform or text. Default is 'json'
       -w WIDTH, --width WIDTH
@@ -54,6 +93,7 @@ Imagine a VPC with a sequence of 4 layers: Public, Private, DB, TGW attach (24,2
     $ cat data/example-1.json   # input file: desired subnets by size of netmask
     {
       "cidr": "10.100.128.0/18" ,
+      "region": "us-east-2",
       "subnets": [
         { "layer": "0", "name": "public_subnets",     "netmask": "24", "azs": "3" },
         { "layer": "1", "name": "private_subnets",    "netmask": "21", "azs": "3" },
@@ -65,6 +105,8 @@ Imagine a VPC with a sequence of 4 layers: Public, Private, DB, TGW attach (24,2
 
     $ bin/subnetcalc data/example-1.json     ## default output: json
     {'cidr': '10.100.128.0/18',
+     'region': 'us-east-2',
+     'azs': ['us-east-2a', 'us-east-2b', 'us-east-2c'],
      'subnets': [{'layer': '0',
                   'name': 'public_subnets',
                   'subnets': ['10.100.128.0/24',
@@ -92,6 +134,7 @@ Imagine a VPC with a sequence of 4 layers: Public, Private, DB, TGW attach (24,2
       ## Terraform output
 
       cidr = "10.100.128.0/18"
+      azs  = ["us-east-2a", "us-east-2b", "us-east-2c"]
 
       public_subnets     = [ "10.100.128.0/24", "10.100.129.0/24", "10.100.130.0/24" ] # layer 0
       private_subnets    = [ "10.100.136.0/21", "10.100.144.0/21", "10.100.152.0/21" ] # layer 1
@@ -108,6 +151,7 @@ Now consider another VPC with a sequence of 5 layers: Public, Private, Infra, DB
     $ cat data/example-2.json
     {
       "cidr": "10.100.128.0/18" ,
+      "region": "us-west-1",
       "subnets": [
         { "layer": "0", "name": "public_subnets",     "netmask": "24", "azs": "3" },
         { "layer": "1", "name": "private_subnets",    "netmask": "21", "azs": "3" },
@@ -119,6 +163,8 @@ Now consider another VPC with a sequence of 5 layers: Public, Private, Infra, DB
 
     $ bin/subnetcalc data/example-2.json -o json -w 120  # json output width
     {'cidr': '10.100.128.0/18',
+     'region': 'us-west-1',
+     'azs': ['us-west-1a', 'us-west-1b', 'us-west-1c'],
      'subnets': [{'layer': '0',
                   'name': 'public_subnets',
                   'subnets': ['10.100.128.0/24', '10.100.129.0/24', '10.100.130.0/24']},
@@ -142,6 +188,7 @@ Now consider another VPC with a sequence of 5 layers: Public, Private, Infra, DB
       ## Terraform output
 
       cidr = "10.100.128.0/18"
+      azs  = ["us-west-1a", "us-west-1b", "us-west-1c"]
 
       public_subnets     = [ "10.100.128.0/24", "10.100.129.0/24", "10.100.130.0/24" ] # layer 0
       private_subnets    = [ "10.100.136.0/21", "10.100.144.0/21", "10.100.152.0/21" ] # layer 1
@@ -170,37 +217,17 @@ As an example, this is a list containing `all_prefixes` for a specific `netmask/
      IPv4Network('10.100.176.0/21'),
      IPv4Network('10.100.184.0/21')]
 
+For more details see [this document](docs/subnetcalc.md).
+
 
 Refereces for `ipaddress`:
 - https://docs.python.org/3/howto/ipaddress.html
 - https://docs.python.org/3/library/ipaddress.html
 
 
-### Troubleshooting
+## Troubleshooting
 
-To get into the details of a specific command run:
-
-     ## Logging
-     $ bin/subnetcalc data/example-1.json -l
-
-     2023-07-27 10:37:35,836 [logging.log_init] INFO: LOGLEVEL=info
-     2023-07-27 10:37:35,836 [cli.run] INFO: Log: enabled
-     2023-07-27 10:37:35,837 [core.__init__] INFO: Using cidr:[10.100.128.0/18]
-     2023-07-27 10:37:35,837 [core.__init__] INFO: Using verbose:[False]
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. ________________________________________
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. _all_prefixes: [10.100.128.0/24,...
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. Layer        : SAME NET: /24 to /24
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. Prefix pos   : [0]
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. Results      : [10.100.128.0/24,...
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [0]. Subnet next  : [10.100.131.0/24]
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. ________________________________________
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. _all_prefixes: [10.100.128.0/21,...
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. Layer        : SUPERNET: /24 to /21
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. Prefix pos   : [1]
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. Results      : [10.100.136.0/21,...
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [1]. Subnet next  : [10.100.160.0/21]
-     2023-07-27 10:37:35,837 [core._do_calc] INFO: layer: [2]. ________________________________________
-     ...
+For more details see [this document](docs/subnetcalc.md).
 
 
 ## Development: how can I try this?
@@ -230,6 +257,3 @@ Yes, sir...!
 
 
 ![make tests: simple](imgs/subnetcalc.make.tests.1.png)
-
-# TODO:
-Put more documentation in `docs/`

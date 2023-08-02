@@ -46,6 +46,7 @@ def test_run_version(capsys):
   else:
     result = capsys.readouterr()
 
+  # -V will produce the following
   pattern = subnetcalc.__version__
   assert re.search(pattern, result.out)
 
@@ -58,6 +59,7 @@ def test_run_logging(capsys):
   else:
     result = capsys.readouterr()
 
+  # -l will produce the following
   pattern = "## Logging:  True"
   assert re.search(pattern, result.out, re.M)
 
@@ -70,6 +72,7 @@ def test_run_filename(capsys):
   else:
     result = capsys.readouterr()
 
+  # at least one expected calculated subnet from 'default.json'
   pattern = "'10.100.8.0/24'"
   assert re.search(pattern, result.out, re.M)
 
@@ -82,7 +85,21 @@ def test_run_filename_cidr(capsys):
   else:
     result = capsys.readouterr()
 
+  # at least one expected calculated subnet after '128'
   pattern = "'10.200.129.0/24'"
+  assert re.search(pattern, result.out, re.M)
+
+
+def test_run_filename_region(capsys):
+  try:
+    subnetcalc.cli.run(['data/default.json','-v','-o','text','-r','ap-north-1'])
+  except:
+    result = capsys.readouterr()
+  else:
+    result = capsys.readouterr()
+
+  # at least one expected az
+  pattern = '"ap-north-1a"'
   assert re.search(pattern, result.out, re.M)
 
 
@@ -94,6 +111,7 @@ def test_run_filename_verbose_text(capsys):
   else:
     result = capsys.readouterr()
 
+  # -v will produce the following
   pattern = '## Text output'
   assert re.search(pattern, result.out, re.M)
 
@@ -106,6 +124,7 @@ def test_run_filename_verbose_tf(capsys):
   else:
     result = capsys.readouterr()
 
+  # -v will produce the following
   pattern = '## Terraform output'
   assert re.search(pattern, result.out, re.M)
 
@@ -118,6 +137,7 @@ def test_run_filename_verbose_json(capsys):
   else:
     result = capsys.readouterr()
 
+  # -v will produce the following repetion of '-'
   pattern = '-' * 80
   assert re.search(pattern, result.out, re.M)
 
@@ -130,6 +150,7 @@ def test_run_filename_verbose_json_40(capsys):
   else:
     result = capsys.readouterr()
 
+  # -v will produce the following repetion of '-'
   pattern = '-' * 40
   assert re.search(pattern, result.out, re.M)
 
@@ -142,5 +163,6 @@ def test_run_filename_verbose_json_180(capsys):
   else:
     result = capsys.readouterr()
 
+  # -v will produce the following repetion of '-'
   pattern = '-' * 180
   assert re.search(pattern, result.out, re.M)
