@@ -77,12 +77,12 @@ pkg-list: ##  - Pkg: GitHub/release view
 pkg-latest: ##  - Pkg: GitHub/release upload as latest
 	gh release create --repo $(_pkg_repo) \
 	v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
-	--title 'Version: $(_pkg_version)' --notes '' --latest
+	--title 'Version: v$(_pkg_version)' --notes '' --latest
 
 pkg-prerelease: ##  - Pkg: GitHub/release upload as pre-release
 	gh release create --repo $(_pkg_repo) \
 	v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
-	--title 'Version: $(_pkg_version)' --notes '' --prerelease
+	--title 'Version: v$(_pkg_version)' --notes '' --prerelease
 
 pkg-release-delete: ##  - Pkg: GitHub/release: FIX
 	@echo
