@@ -5,8 +5,8 @@ _os := $(shell uname -sr)
 _venv := .venv
 _python_version := $(shell python -V)
 
-_pkg_version := $(shell bin/subnetcalc -V)
 _pkg_repo = pismo/pismo-subnetcalc
+_pkg_version := $(shell bin/subnetcalc -V)
 
 ###
 ### targets/tasks
