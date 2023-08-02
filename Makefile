@@ -5,6 +5,8 @@ _os := $(shell uname -sr)
 _venv := .venv
 _python_version := $(shell python -V)
 
+_pkg_version := $(shell bin/subnetcalc -V)
+_pkg_repo = pismo/pismo-subnetcalc
 
 ###
 ### targets/tasks
@@ -13,11 +15,15 @@ _python_version := $(shell python -V)
 .DEFAULT_GOAL:= help
 .PHONY: help clean venv venv-clean req req-dev test tests
 
+
+################################################################################
 help:   ## - Default goal: list of targets in Makefile
 	@echo
 	@echo "  ## OS: [$(_os)]"
-	@echo "  ## Virtualenv: [$(_venv)]"
 	@echo "  ## Python Version: [$(_python_version)]"
+	@echo "  ## Virtualenv : [$(_venv)]"
+	@echo "  ## Pkg Repo   : [$(_pkg_repo)]"
+	@echo "  ## Pkg Version: [$(_pkg_version)]"
 	@echo
 	@grep -E '^[a-zA-Z][a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	    | awk 'BEGIN {FS = ":.*?## "}; {printf "  make \033[01;33m%-10s\033[0m %s\n", $$1, $$2}' \
@@ -25,13 +31,11 @@ help:   ## - Default goal: list of targets in Makefile
 	@echo
 
 clean:	## - Cleanup: pycache stuff
-	find . -type d -name __py*cache__ -exec rm -rf {} \; 2>/dev/null
-	find . -type f | egrep -i '.pyc|.pyb' | xargs rm
-	rm -rf .pytest_cache
-	rm -rf .ipynb_checkpoints
-	rm -rf dist/*
+	rm -rf .pytest_cache .ipynb_checkpoints
+	rm -rf dist/ build/ *.gz *.zip
 
 
+################################################################################
 venv:   ## - Create virtualenv
 	virtualenv $(_venv)        && \
 	source $(_venv)/bin/activate   && \
@@ -41,6 +45,7 @@ venv-clean: ## - Clean: rm virtualenv
 	/bin/rm -rf $(_venv)
 
 
+################################################################################
 req:    ## - Pip install from requirements.txt
 	. $(_venv)/bin/activate              && \
 	pip3 install -r requirements.txt
@@ -51,6 +56,7 @@ req-dev: ## - Pip install from requirements-dev.txt
 	pip3 install -r requirements-dev.txt
 
 
+################################################################################
 test:   ## - Test: pytest
 	coverage run --source=subnetcalc -m \
 	  pytest tests/ -v --color=yes --no-header --no-summary -p no:sugar && \
@@ -61,11 +67,24 @@ tests:  ## - Test: pytest most silent
 	pytest tests/ --color=no --no-header --no-summary
 
 
+################################################################################
 pkg:	## - Package dist: create in dist/
 	python setup.py sdist bdist_wheel
 
-#pkg-upload-test: ##  - PyPI: upload to Test
-#	twine upload --repository testpypi dist/*
-#
-#pkg-upload-pypi: ##  - PyPI: upload
-#	twine upload --repository pypi dist/*
+pkg-list: ##  - Pkg: GitHub/release view
+	gh release list --repo $(_pkg_repo)
+
+pkg-latest: ##  - Pkg: GitHub/release upload as latest
+	gh release create --repo $(_pkg_repo) \
+	v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
+	--title 'Version: $(_pkg_version)' --notes '' --latest
+
+pkg-prerelease: ##  - Pkg: GitHub/release upload as pre-release
+	gh release create --repo $(_pkg_repo) \
+	v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
+	--title 'Version: $(_pkg_version)' --notes '' --prerelease
+
+pkg-release-delete: ##  - Pkg: GitHub/release: FIX
+	@echo
+	@echo gh release delete --repo $(_pkg_repo) v$(_pkg_version)
+	@echo
