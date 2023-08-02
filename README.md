@@ -16,7 +16,44 @@ In a nutshell:
 ![CLI example explained](imgs/subnetcalc.cli.2.explained.png)
 
 
+## Installation
+
+Using Python `pip install`:
+
+    ## Download latest version by 'TAG NAME'
+    $ gh release --repo pismo/pismo-subnetcalc list
+
+    TITLE            TYPE    TAG NAME  PUBLISHED
+    Version: v0.2.0  Latest  v0.2.0    about 6 minutes ago
+
+    $ gh release --repo pismo/pismo-subnetcalc download v0.2.0
+    $ pip3 install subnetcalc-0.2.0.tar.gz
+    $ subnetcalc -V
+    0.2.0
+
+
+The command `gh` is the GitHub command-line tool and can be installed via `brew`:
+
+    $ brew install gh
+    $ gh --version
+    gh version 2.32.0 (2023-07-11)
+    https://github.com/cli/cli/releases/tag/v2.32.0
+
+
+
+
 ## Usage
+
+Depending on the installation `subnetcalc` can be used from the following paths:
+
+    ## Using from the local git clone
+    $ bin/subnetcalc -V
+
+    ## Using from installed 'pip'
+    $ subnetcalc -V
+
+
+Help options:
 
     ## Help
 
