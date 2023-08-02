@@ -1,0 +1,7 @@
+ # Reference:
+ #   https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+ ##
+ ## Member of 'psm-sre' must review and approve PRs
+ ##
+ *   @pismo/psm-sre
