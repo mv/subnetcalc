@@ -17,8 +17,8 @@ coverage>=7.2.7
 # integration: coverage Github badge
 #coveralls==2.9.3
 
+# CLI: version bump
+tbump>=6.10.0,<7.0
+
 # CLI: PyPi publishing
 #twine>=3.3.0,<4.0
-
-# CLI: version bump
-#tbump>=6.2.0,<7.0
