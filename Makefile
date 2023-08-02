@@ -61,9 +61,9 @@ tests:  ## - Test: pytest most silent
 	pytest tests/ --color=no --no-header --no-summary
 
 
-#pkg:	## - Package dist: create in dist/
-#	python setup.py sdist bdist_wheel
-#
+pkg:	## - Package dist: create in dist/
+	python setup.py sdist bdist_wheel
+
 #pkg-upload-test: ##  - PyPI: upload to Test
 #	twine upload --repository testpypi dist/*
 #
