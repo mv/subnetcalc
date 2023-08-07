@@ -1,21 +1,19 @@
 import logging
-import os
+#mport os
 
-log_fmt = '%(asctime)-15s [%(module)s.%(funcName)s] %(levelname)s: %(message)s'
-
-#log_level = os.environ.get('LOGLEVEL') or 'INFO'
 
 def log_init(log_enable=False, log_level='INFO'):
 
+# log_level = os.environ.get('LOGLEVEL')
+# log_fmt = '{asctime:23} [{module:4}].[{funcName:8}] {levelname:8}: {message}'
+  log_fmt = '{asctime} [{module}.{funcName}] {levelname}: {message}'
+
   if log_enable:
-    logging.basicConfig( format=log_fmt, level=log_level.upper() )
+    logging.basicConfig( level=log_level.upper(), format=log_fmt, style='{' )
     logging.info( f'LOGLEVEL={log_level}' )
+  else:
+    logging.disable()
 
   return
 
-
-# logging.debug('This is a debug message')
-# logging.info('This is an info message')
-# logging.warning('This is a warning message')
-# logging.error('This is an error message')
-# logging.critical('This is a critical message')
+# end
