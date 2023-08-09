@@ -22,3 +22,6 @@ tbump>=6.10.0,<7.0
 
 # CLI: PyPi publishing
 #twine>=3.3.0,<4.0
+
+# CLI: dependency mgmt / package building|publishing
+#poetry>=1.5.1,<2.0
