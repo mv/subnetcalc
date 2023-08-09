@@ -1,7 +1,12 @@
- # Reference:
- #   https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+# Reference:
+#   https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
- ##
- ## Member of 'psm-sre' must review and approve PRs
- ##
- *   @pismo/psm-sre
+##
+## Member of 'psm-sre' must review and approve PRs
+##
+*          @pismo/psm-sre
+
+## Documentation will be reviewed by me
+README.md  @marcus-ferreira_pismo
+docs/*     @marcus-ferreira_pismo
+imgs/*     @marcus-ferreira_pismo
