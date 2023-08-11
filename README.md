@@ -2,6 +2,8 @@
 
 A command line utility to calculate VPC subnets organized in layers of different sizes.
 
+[![Codefresh build status]( https://g.codefresh.io/api/badges/pipeline/pismo/Click-n-Create%2Fsubnetcalc?type=cf-1&key=eyJhbGciOiJIUzI1NiJ9.NjAxOTk1NjM1YzUyOWRiZDQzOTNlY2U5.ABCaPDSIUgw4UDE_tYjyLnqsuj85ISwyr1Pjd4jrWEo)]( https://g.codefresh.io/pipelines/edit/new/builds?id=64d66e187626b352b74e7179&pipeline=subnetcalc&projects=Click-n-Create&projectId=64d643f77626b3668d4e70ec)
+
 ![CLI example](imgs/subnetcalc.cli.2.png)
 
 
@@ -257,3 +259,5 @@ Yes, sir...!
 
 
 ![make tests: simple](imgs/subnetcalc.make.tests.1.png)
+
+[![Codefresh build status]( https://g.codefresh.io/api/badges/pipeline/pismo/Click-n-Create%2Fsubnetcalc?type=cf-1&key=eyJhbGciOiJIUzI1NiJ9.NjAxOTk1NjM1YzUyOWRiZDQzOTNlY2U5.ABCaPDSIUgw4UDE_tYjyLnqsuj85ISwyr1Pjd4jrWEo)]( https://g.codefresh.io/pipelines/edit/new/builds?id=64d66e187626b352b74e7179&pipeline=subnetcalc&projects=Click-n-Create&projectId=64d643f77626b3668d4e70ec)

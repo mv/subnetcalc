@@ -1,0 +1,91 @@
+# More examples of Codefresh YAML can be found at
+# https://codefresh.io/docs/docs/yaml-examples/examples/
+# https://codefresh.io/docs/docs/example-catalog/ci-examples/c-make/
+
+# Python images contents
+#   https://hub.docker.com/_/python
+#   https://github.com/docker-library/python/tree/master/3.11
+
+version: "1.0"
+
+stages:
+  - checkout
+  - setup
+  - test
+  - build_image
+  - build_tgz
+
+steps:
+  ### Stage: checkout
+  clone:
+    stage: "checkout"
+    title: "Cloning repository"
+    type: "git-clone"
+    repo: "pismo/pismo-subnetcalc"
+    revision: "${{CF_BRANCH}}"
+    git: "github"
+
+  ### Stage: setup
+  install:
+    stage: setup
+    title: pip_install
+    type: freestyle
+    image: python:3.11.4
+    working_directory: "${{clone}}"
+    commands:
+      - ls -l -AFh --color
+      - python3 -V
+      - pip install --upgrade pip
+      - pip -V
+      - pip install -r requirements.txt
+      - pip list
+
+  ### Stage: test
+  test:
+    stage: test
+    title: "Running test"
+    type: freestyle
+    image: python:3.11.4
+    working_directory: "${{clone}}"
+    commands:
+      - pip install -r requirements-dev.txt
+      - make test
+      - make tests
+
+  ### Stage: build_image
+  image_create:
+    stage: build_image
+    title: "Building image..."
+    type: freestyle
+    image: python:3.11.4
+    working_directory: "${{clone}}"
+    commands:
+      - echo TODO...
+
+  image_publish:
+    stage: build_image
+    title: "Publishing image..."
+    type: freestyle
+    image: python:3.11.4
+    working_directory: "${{clone}}"
+    commands:
+      - echo TODO...
+
+  ### Stage: build_tgz
+  tgz_create:
+    stage: build_tgz
+    title: "Building tgz..."
+    type: freestyle
+    image: python:3.11.4
+    working_directory: "${{clone}}"
+    commands:
+      - echo TODO...
+
+  tgz_github_release:
+    stage: build_tgz
+    title: "Publishing tgz to Github..."
+    type: freestyle
+    image: python:3.11.4
+    working_directory: "${{clone}}"
+    commands:
+      - echo TODO...
