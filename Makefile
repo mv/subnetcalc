@@ -33,6 +33,8 @@ help:   ## - Default goal: list of targets in Makefile
 clean:	## - Cleanup: pycache stuff
 	rm -rf .pytest_cache .ipynb_checkpoints
 	rm -rf dist/ build/ *.gz *.zip
+	rm -rf src/*.egg*
+	rm -rf src/*/*.egg*
 
 
 ################################################################################
@@ -88,3 +90,27 @@ pkg-release-delete: ##  - Pkg: GitHub/release: FIX
 	@echo
 	@echo gh release delete --repo $(_pkg_repo) v$(_pkg_version)
 	@echo
+
+################################################################################
+img: ## - Docker images
+	docker images
+
+img-prod: ## - Docker build: latest
+	docker build -f Dockerfile -t subnetcalc:latest . ;\
+	docker images | head -4 ;\
+	docker images | grep latest
+
+img-prod-run: ## - Docker run: latest
+	docker run -ti --rm subnetcalc:latest subnetcalc -V
+
+img-dev: ## - Docker build: dev
+	docker build -f Dockerfile.dev -t subnetcalc:dev . ;\
+	docker images | head -4 ;\
+	docker images | grep dev
+
+img-dev-run: ## - Docker run: dev
+	docker run -ti --rm subnetcalc:dev
+
+img-clean: ## - Docker rm: untagged
+	docker rmi $$(docker images -f "dangling=true" -q) ;\
+	docker images

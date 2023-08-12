@@ -1,0 +1,18 @@
+# 2023-08-12   ferreira.mv
+# build troubleshootting:
+#   FROM python:latest
+#   ...
+#   CMD [ "/bin/bash" ]
+
+FROM python:latest
+
+COPY src  build/src
+COPY bin  build/bin
+COPY data build/data
+
+WORKDIR /build
+
+ENV PATH=/build/bin:${PATH}
+
+CMD [ "subnetcalc" ]
+CMD [ "/bin/bash" ]
