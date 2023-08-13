@@ -95,21 +95,21 @@ pkg-release-delete: ##  - Pkg: GitHub/release: FIX
 img: ## - Docker images
 	docker images
 
-img-prod: ## - Docker build: latest
-	docker build -f Dockerfile -t subnetcalc:latest . ;\
+img-latest: ## - Docker build: latest
+	docker build -f Dockerfile.latest -t subnetcalc:latest . ;\
 	docker images | head -4 ;\
 	docker images | grep latest
 
-img-prod-run: ## - Docker run: latest
+img-latest-run: ## - Docker run: latest
 	docker run -ti --rm subnetcalc:latest subnetcalc -V
 
-img-dev: ## - Docker build: dev
-	docker build -f Dockerfile.dev -t subnetcalc:dev . ;\
+img-beta: ## - Docker build: beta
+	docker build -f Dockerfile.beta -t subnetcalc:beta . ;\
 	docker images | head -4 ;\
-	docker images | grep dev
+	docker images | grep beta
 
-img-dev-run: ## - Docker run: dev
-	docker run -ti --rm subnetcalc:dev
+img-beta-run: ## - Docker run: beta
+	docker run -ti --rm subnetcalc:beta
 
 img-clean: ## - Docker rm: untagged
 	docker rmi $$(docker images -f "dangling=true" -q) ;\
