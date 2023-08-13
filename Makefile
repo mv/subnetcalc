@@ -26,7 +26,7 @@ help:   ## - Default goal: list of targets in Makefile
 	@echo "  ## Pkg Version: [$(_pkg_version)]"
 	@echo
 	@grep -E '^[a-zA-Z][a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
-	    | awk 'BEGIN {FS = ":.*?## "}; {printf "  make \033[01;33m%-10s\033[0m %s\n", $$1, $$2}' \
+	    | awk 'BEGIN {FS = ":.*?## "}; {printf "  make \033[01;33m%-20s\033[0m %s\n", $$1, $$2}' \
 	    | sort
 	@echo
 
@@ -76,20 +76,20 @@ tests:  ## - Test: pytest most silent
 pkg:	## - Package dist: create in dist/
 	python setup.py sdist bdist_wheel
 
-pkg-list: ##  - Pkg: GitHub/release view
+pkg-list: ## - Pkg: GitHub/release view
 	gh release list --repo $(_pkg_repo)
 
-pkg-latest: ##  - Pkg: GitHub/release upload as latest
+pkg-latest: ## - Pkg: GitHub/release upload as latest
 	gh release create --repo $(_pkg_repo) \
 	v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
 	--title 'Version: v$(_pkg_version)' --notes '' --latest
 
-pkg-prerelease: ##  - Pkg: GitHub/release upload as pre-release
+pkg-prerelease: ## - Pkg: GitHub/release upload as pre-release
 	gh release create --repo $(_pkg_repo) \
 	v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
 	--title 'Version: v$(_pkg_version)' --notes '' --prerelease
 
-pkg-release-delete: ##  - Pkg: GitHub/release: FIX
+pkg-release-delete: ## - Pkg: GitHub/release: FIX
 	@echo
 	@echo gh release delete --repo $(_pkg_repo) v$(_pkg_version)
 	@echo
@@ -114,6 +114,6 @@ img-beta: ## - Docker build: beta
 img-beta-run: ## - Docker run: beta
 	docker run -ti --rm subnetcalc:beta
 
-img-clean: ## - Docker rm: untagged
+img-clean: ## - Docker rmi untagged
 	docker rmi $$(docker images -f "dangling=true" -q) ;\
 	docker images
