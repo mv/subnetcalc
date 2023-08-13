@@ -12,4 +12,4 @@ WORKDIR /build
 
 ENV PATH=/build/bin:${PATH}
 
-CMD [ "subnetcalc" ]
+CMD [ "subnetcalc", "-h" ]
