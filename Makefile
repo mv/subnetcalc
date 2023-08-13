@@ -52,12 +52,13 @@ venv-clean: ## - Clean: rm virtualenv
 
 ################################################################################
 req:    ## - Pip install from requirements.txt
-	. $(_venv)/bin/activate              && \
+#	source $(_venv)/bin/activate &&
+	pip install --upgrade pip && \
 	pip3 install -r requirements.txt
 
 
 req-dev: ## - Pip install from requirements-dev.txt
-	. $(_venv)/bin/activate              && \
+#	source $(_venv)/bin/activate &&
 	pip3 install -r requirements-dev.txt
 
 

@@ -6,13 +6,21 @@
 
 FROM python:latest
 
-COPY src  build/src
-COPY bin  build/bin
-COPY data build/data
+COPY src   build/src
+COPY bin   build/bin
+COPY data  build/data
+COPY tests build/tests
+
+ADD requirements.txt      build/
+ADD requirements-dev.txt  build/
+ADD Makefile              build/
 
 WORKDIR /build
 
+RUN make req
+RUN make req-dev
+
 ENV PATH=/build/bin:${PATH}
 
-CMD [ "subnetcalc" ]
+# CMD [ "subnetcalc", "-h" ]
 CMD [ "/bin/bash" ]
