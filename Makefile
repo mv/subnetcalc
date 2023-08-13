@@ -13,7 +13,7 @@ _pkg_version := $(shell bin/subnetcalc -V)
 ### (.PHONY: target is not a file, but a 'task')
 ###
 .DEFAULT_GOAL:= help
-.PHONY: help clean venv venv-clean req req-dev test tests
+.PHONY: help clean venv venv-clean req req-dev test tests img img-beta img-beta-run img-latest img-latest-run img-clean
 
 
 ################################################################################
@@ -35,6 +35,9 @@ clean:	## - Cleanup: pycache stuff
 	rm -rf dist/ build/ *.gz *.zip
 	rm -rf src/*.egg*
 	rm -rf src/*/*.egg*
+
+clean-all: ## - Cleanup +img +venv
+	clean img-clean venv-clean
 
 
 ################################################################################
