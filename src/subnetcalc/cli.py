@@ -6,6 +6,7 @@
 #   https://docs.python.org/3/library/argparse.html
 #
 
+import sys
 import argparse
 import json
 import logging
@@ -23,13 +24,12 @@ def run(myargs=None):  # for testing...
   parser = argparse.ArgumentParser(
              prog='subnetcalc',
              description='Calculates VPC subnet ranges.',
-             epilog='Example: %(prog)s config/vpc-edge.json -f tf > vpc-edge.tf'
+             epilog=' Example: cat config/vpc-edge.json | %(prog)s -o tf > vpc-edge.tf'
            )
 
-  # positional
-  parser.add_argument("filename",         help="config JSON file to be processed")
-
-  # optional arguments
+# parser.add_argument("filename",         help="config JSON file to be processed", type=argparse.FileType('r'), default=(False if sys.stdin.isatty() else sys.stdin))
+# parser.add_argument("filename"        , help="config JSON file to be processed", default=None )
+  parser.add_argument("-f", "--filename", help="JSON file to be processed", type=argparse.FileType('r'), default=sys.stdin)
   parser.add_argument("-c", "--cidr",     help="use given CIDR and overwrites CIDR from config JSON", default=None )
   parser.add_argument("-r", "--region",   help="use given REGION and overwrites REGION from config JSON", default=None )
   parser.add_argument("-o", "--output",   help="output format: json, terraform or text. Default is 'json'", default='json', choices=['json', 'tf', 'text'] )
@@ -39,8 +39,16 @@ def run(myargs=None):  # for testing...
   parser.add_argument("-l", "--log",      help="log enable. Default is 'False'", action="store_true", default=False)
   parser.add_argument("-ll","--loglevel", help="log level. Default is 'info'", default='info', choices=['info', 'debug'])
 
-
   args = parser.parse_args(myargs)
+
+  # if 'stdin' is a 'tty' instead of a 'pipe'
+  # $ python -c 'import sys; print sys.stdin.isatty()'        # True
+  # $ echo | python -c 'import sys; print sys.stdin.isatty()' # False
+  if sys.stdin.isatty():
+    print('')
+    parser.print_usage()
+    print('')
+    return
 
 
   ##
@@ -52,8 +60,8 @@ def run(myargs=None):  # for testing...
   logging.info('Log: enabled')
 
 
-  cfg = json.load( open(args.filename) )
   # Part 2: config
+  cfg = json.loads( args.filename.read() )
 
   # debug stuff
   if args.verbose:
