@@ -3,19 +3,16 @@
 # Subnets by different layer size
 #
 # Usage:
-#   ./subnetcalc.py -h
-#   ./subnetcalc.py data/default.json -f tf
-#   ./subnetcalc.py data/default.json -f tf -v
+#   subnetcalc.py -h
+#   subnetcalc.py -f data/default.json -o tf
+#   subnetcalc.py -f data/default.json -o tf -v -l
+#   cat data/default.json | subnetcalc.py -o tf
+#   cat data/default.json | subnetcalc.py -o tf -v -l
 #
 
 import sys
 import os
-
-try:
-  import subnetcalc
-except ImportError:
-  sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../src')))
-  import subnetcalc
+import subnetcalc
 
 
 def main():

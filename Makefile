@@ -65,6 +65,13 @@ pip-dev: ## - Pip: install from requirements-dev.txt
 	pip3 install -r requirements-dev.txt
 
 
+pip-editable: ## - Pip: install editable
+	pip3 install -e .
+
+pip-editable-clean: ## - Pip: uninstall editable
+	pip3 uninstall subnetcalc
+
+
 ################################################################################
 test:   ## - Test: pytest
 	coverage run --source=subnetcalc -m \
