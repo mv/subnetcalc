@@ -42,16 +42,18 @@ def run(myargs=None):  # for testing...
 
   args = parser.parse_args(myargs)
 
-  log_init(args.log, args.loglevel)
-  logging.info('Log: enabled')
 
   ##
   ## Run
   ##
 
+  # Part 1: logging
+  log_init(args.log, args.loglevel)
+  logging.info('Log: enabled')
 
-  # Part 1: config
+
   cfg = json.load( open(args.filename) )
+  # Part 2: config
 
   # debug stuff
   if args.verbose:
@@ -62,7 +64,7 @@ def run(myargs=None):  # for testing...
     pp(cfg, width=120)
 
 
-  # Part 2: Subnetcalc
+  # Part 3: Subnetcalc
   sub = Subnetcalc(cfg, args)
 
   # Output
