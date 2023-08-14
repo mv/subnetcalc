@@ -16,13 +16,13 @@ import subnetcalc
 
 def test_run_no_args(capsys):
   try:
-    subnetcalc.cli.run([])
+    subnetcalc.cli.run([''])
   except:
     result = capsys.readouterr()
   else:
     result = capsys.readouterr()
 
-  pattern = 'subnetcalc: error: the following arguments are required: filename'
+  pattern = r'usage: subnetcalc \[-h\]'
   assert re.search(pattern, result.err, re.M)
 
 
@@ -53,7 +53,7 @@ def test_run_version(capsys):
 
 def test_run_logging(capsys):
   try:
-    subnetcalc.cli.run(['data/default.json','-o','text','-l','-v'])
+    subnetcalc.cli.run(['-f', 'data/default.json','-o','text','-l','-v'])
   except:
     result = capsys.readouterr()
   else:
@@ -66,7 +66,7 @@ def test_run_logging(capsys):
 
 def test_run_filename(capsys):
   try:
-    subnetcalc.cli.run(['data/default.json'])
+    subnetcalc.cli.run(['-f', 'data/default.json'])
   except:
     result = capsys.readouterr()
   else:
@@ -79,7 +79,7 @@ def test_run_filename(capsys):
 
 def test_run_filename_cidr(capsys):
   try:
-    subnetcalc.cli.run(['data/default.json','-v','-c','10.200.128.0/18'])
+    subnetcalc.cli.run(['-f', 'data/default.json','-v','-c','10.200.128.0/18'])
   except:
     result = capsys.readouterr()
   else:
@@ -92,7 +92,7 @@ def test_run_filename_cidr(capsys):
 
 def test_run_filename_region(capsys):
   try:
-    subnetcalc.cli.run(['data/default.json','-v','-o','text','-r','ap-north-1'])
+    subnetcalc.cli.run(['-f', 'data/default.json','-v','-o','text','-r','ap-north-1'])
   except:
     result = capsys.readouterr()
   else:
@@ -105,7 +105,7 @@ def test_run_filename_region(capsys):
 
 def test_run_filename_verbose_text(capsys):
   try:
-    subnetcalc.cli.run(['data/default.json','-v','-o','text'])
+    subnetcalc.cli.run(['-f', 'data/default.json','-v','-o','text'])
   except:
     result = capsys.readouterr()
   else:
@@ -118,7 +118,7 @@ def test_run_filename_verbose_text(capsys):
 
 def test_run_filename_verbose_tf(capsys):
   try:
-    subnetcalc.cli.run(['data/default.json','-v','-o','tf'])
+    subnetcalc.cli.run(['-f', 'data/default.json','-v','-o','tf'])
   except:
     result = capsys.readouterr()
   else:
@@ -131,7 +131,7 @@ def test_run_filename_verbose_tf(capsys):
 
 def test_run_filename_verbose_json(capsys):
   try:
-    subnetcalc.cli.run(['data/default.json','-v','-o','json'])
+    subnetcalc.cli.run(['-f', 'data/default.json','-v','-o','json'])
   except:
     result = capsys.readouterr()
   else:
@@ -144,7 +144,7 @@ def test_run_filename_verbose_json(capsys):
 
 def test_run_filename_verbose_json_40(capsys):
   try:
-    subnetcalc.cli.run(['data/default.json','-v','-o','json', '-w','10'])
+    subnetcalc.cli.run(['-f', 'data/default.json','-v','-o','json', '-w','10'])
   except:
     result = capsys.readouterr()
   else:
@@ -157,7 +157,7 @@ def test_run_filename_verbose_json_40(capsys):
 
 def test_run_filename_verbose_json_180(capsys):
   try:
-    subnetcalc.cli.run(['data/default.json','-v','-o','json', '-w','200'])
+    subnetcalc.cli.run(['-f', 'data/default.json','-v','-o','json', '-w','200'])
   except:
     result = capsys.readouterr()
   else:

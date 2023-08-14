@@ -45,10 +45,8 @@ def run(myargs=None):  # for testing...
   # $ python -c 'import sys; print sys.stdin.isatty()'        # True
   # $ echo | python -c 'import sys; print sys.stdin.isatty()' # False
   if sys.stdin.isatty():
-    print('')
-    parser.print_usage()
-    print('')
-    return
+    print(''); parser.print_usage(); print('')
+    return 1
 
 
   ##
@@ -61,7 +59,11 @@ def run(myargs=None):  # for testing...
 
 
   # Part 2: config
-  cfg = json.loads( args.filename.read() )
+  try:
+    cfg = json.loads( args.filename.read() )
+  except:
+    print(''); parser.print_usage(); print('')
+    return 1
 
   # debug stuff
   if args.verbose:

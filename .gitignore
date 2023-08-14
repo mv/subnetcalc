@@ -51,8 +51,7 @@ log/
 
 # This project
 __pycache__/
-.pytest_cache
-.venv
 build/
 dist/
+*,cover
 *.egg-info
