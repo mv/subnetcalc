@@ -16,7 +16,7 @@ COPY Makefile              /build/
 
 WORKDIR /build
 
-RUN make req req-dev
+RUN make pip pip-dev
 
 ENV PATH=/build/bin:${PATH}
 ENV PS1="\u@\h:\w\n\$ "

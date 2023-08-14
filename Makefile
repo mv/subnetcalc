@@ -9,11 +9,16 @@ _pkg_repo = pismo/pismo-subnetcalc
 _pkg_version := $(shell bin/subnetcalc -V)
 
 ###
-### targets/tasks
+### goals/targets/tasks
 ### (.PHONY: target is not a file, but a 'task')
 ###
+_goals_std: help clean venv venv-clean test tests
+_goals_pip: pip  pip-dev  pip-editable pip-editable-clean
+_goals_pkg: pkg  pkg-list pkg-latest   pkg-prerelease pkg-prerelease-delte
+_goals_img: img  img-beta img-beta-run img-latest img-latest-run img-clean
+_goals_all: _goals_std _goals_pip _goals_pkg _goals_img
+.PHONY:     _goals_all
 .DEFAULT_GOAL:= help
-.PHONY: help clean venv venv-clean req req-dev test tests img img-beta img-beta-run img-latest img-latest-run img-clean
 
 
 ################################################################################
@@ -41,24 +46,22 @@ clean-all: ## - Cleanup +img +venv
 
 
 ################################################################################
-venv:   ## - Create virtualenv
+venv:   ## - virtualenv: create
 	virtualenv $(_venv)        && \
 	source $(_venv)/bin/activate   && \
-	pip3 install --upgrade pip
+	echo pip3 install --upgrade pip
 
-venv-clean: ## - Clean: rm virtualenv
+venv-clean: ## - virtualenv: rm
 	/bin/rm -rf $(_venv)
 
 
 ################################################################################
-req:    ## - Pip install from requirements.txt
-#	source $(_venv)/bin/activate &&
+pip:    ## - Pip: install from requirements.txt
 	pip3 install --upgrade pip && \
 	pip3 install -r requirements.txt
 
 
-req-dev: ## - Pip install from requirements-dev.txt
-#	source $(_venv)/bin/activate &&
+pip-dev: ## - Pip: install from requirements-dev.txt
 	pip3 install -r requirements-dev.txt
 
 
@@ -74,7 +77,7 @@ tests:  ## - Test: pytest most silent
 
 
 ################################################################################
-pkg:	## - Package dist: create in dist/
+pkg:	## - Pkg: create in dist/
 	python setup.py sdist bdist_wheel
 
 pkg-list: ## - Pkg: GitHub/release view
@@ -126,6 +129,6 @@ img-beta-test: ## - Docker run: beta + tests
 	-v ./tests:/build/tests \
 	--name beta subnetcalc:beta make test tests
 
-img-clean: ## - Docker rmi untagged
+img-clean: ## - Docker rmi: untagged
 	docker rmi $$(docker images -f "dangling=true" -q) ;\
 	docker images
