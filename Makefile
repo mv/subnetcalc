@@ -65,7 +65,7 @@ req-dev: ## - Pip install from requirements-dev.txt
 ################################################################################
 test:   ## - Test: pytest
 	coverage run --source=subnetcalc -m \
-	  pytest tests/ -v --color=yes --no-header --no-summary -p no:sugar && \
+	pytest tests/ -v --color=yes --no-header --no-summary -p no:sugar && \
 	coverage report -m
 
 
@@ -105,7 +105,10 @@ img-latest: ## - Docker build: latest
 	docker images | grep latest
 
 img-latest-run: ## - Docker run: latest
-	docker run -ti --rm subnetcalc:latest subnetcalc -V
+	docker run -ti --rm \
+	-v .:/work    \
+	--name latest \
+	subnetcalc:latest /work/data/example-1.json -w 120 -l
 
 img-beta: ## - Docker build: beta
 	docker build -f Dockerfile.beta -t subnetcalc:beta . ;\
@@ -113,7 +116,15 @@ img-beta: ## - Docker build: beta
 	docker images | grep beta
 
 img-beta-run: ## - Docker run: beta
-	docker run -ti --rm subnetcalc:beta
+	docker run -ti --rm \
+	-v .:/work  \
+	--name beta subnetcalc:beta /bin/bash
+
+img-beta-test: ## - Docker run: beta + tests
+	docker run -ti --rm     \
+	-v ./data:/build/data   \
+	-v ./tests:/build/tests \
+	--name beta subnetcalc:beta make test tests
 
 img-clean: ## - Docker rmi untagged
 	docker rmi $$(docker images -f "dangling=true" -q) ;\
