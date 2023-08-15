@@ -24,7 +24,7 @@ def run(myargs=None):  # for testing...
   parser = argparse.ArgumentParser(
              prog='subnetcalc',
              description='Calculates VPC subnet ranges.',
-             epilog=' Example: cat config/vpc-edge.json | %(prog)s -o tf > vpc-edge.tf'
+             epilog='Example: cat data/default.json | %(prog)s -o tf > vpc-default.tf'
            )
 
   # sys.stdin.isatty():
@@ -52,34 +52,51 @@ def run(myargs=None):  # for testing...
   ##
   ## Run
   ##
+  if args.verbose:
+    print('## Verbose: ', args.verbose )
+    print('## Logging: ', args.log )
+
 
   # Part 1: logging
   log_init(args.log, args.loglevel)
   logging.info('Log: enabled')
+# logging.info('myargs:', myargs)
 
 
-  # Part 2: read from STDIN
-  # No name given + using '|': will read from 'sys.stdin'
-  if (args.filename is None) and (sys.stdin.isatty() is False):
+  if args.verbose:
+    print('## isatty : ', sys.stdin.isatty() )
+    print('## File   : ', args.filename )
+
+  # Part 2: filename
+  if   (sys.stdin.isatty()) and (args.filename):                  # no '|'    + filename   : use filename
+    logging.info( f'Filename: [{args.filename}]' )
+    logging.info("Using STDIN and option '-f|--filename'. Argument '-f' will take precedence.")
+  elif (sys.stdin.isatty() is False) and (args.filename):         # using '|' + filename   : use filename
+    logging.info( f'Filename: [{args.filename}]' )
+    logging.info("Using STDIN and option '-f|--filename'. Argument '-f' will take precedence.")
+  elif (sys.stdin.isatty() is False) and (args.filename is None): # using '|' + no filename: use STDIN
     args.filename = sys.stdin
-  else:
-    logging.warning("Using STDIN and option '-f|--filename'. Argument '-f' will take precedence.")
+    logging.info('Filename: [STDIN]')
+  else:                                                           # no '|'    + no filename: show usage/help
+    logging.info('Filename: [input not given]')
+    print( f'\nerror: No input given.\n' )
+    parser.print_help()
+    return 1
 
 
   # Part 3: config
   try:
     cfg = json.loads( args.filename.read() )
   except:
-    print(''); parser.print_usage(); print('')
-    return 1
+    logging.exception('cfg: [json error]')
+    print( f'\nerror: No input given.\n' )
+    return 2
 
   # verbose stuff
   if args.verbose:
-    print('## File   : ', args.filename )
-    print('## Verbose: ', args.verbose )
-    print('## Logging: ', args.log )
     print('## Config:')
     pp(cfg, width=120)
+    print()
 
 
   # Part 4: Subnetcalc
@@ -89,4 +106,4 @@ def run(myargs=None):  # for testing...
   elif args.output == 'tf': print(sub.output_terraform())
   else                    : print(sub.output_json())
 
-  return
+  return 0

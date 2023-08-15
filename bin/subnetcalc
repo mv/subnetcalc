@@ -22,8 +22,9 @@ except ImportError:
 
 def main():
   myargs = sys.argv[1:] # remove '0'
-  subnetcalc.cli.run(myargs)
-  return 0
+  result = subnetcalc.cli.run(myargs)
+  return result
+
 
 # https://docs.python.org/3/library/__main__.html#packaging-considerations
 if __name__ == '__main__':

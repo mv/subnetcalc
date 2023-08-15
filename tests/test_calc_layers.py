@@ -13,7 +13,7 @@ from subnetcalc.core import Subnetcalc
 ##     from the last subnet of first layer
 
 
-def generate_cfg(net0, net1, cidr=None):
+def _generate_cfg(net0, net1, cidr=None):
     cfg = {
      'cidr': '10.100.0.0/16',
      'region': 'us-east-1',
@@ -32,7 +32,7 @@ def generate_cfg(net0, net1, cidr=None):
 
 
 def test_layer_24():
-    sub    = Subnetcalc( generate_cfg(24, 24) )
+    sub    = Subnetcalc( _generate_cfg(24, 24) )
     layer_0 = sub.subnets[0]['subnets']
     layer_1 = sub.subnets[1]['subnets']
     expect_0 = ['10.100.0.0/24', '10.100.1.0/24', '10.100.2.0/24']
@@ -42,7 +42,7 @@ def test_layer_24():
 
 
 def test_layer_25():
-    sub    = Subnetcalc( generate_cfg(25, 25) )
+    sub    = Subnetcalc( _generate_cfg(25, 25) )
     layer_0 = sub.subnets[0]['subnets']
     layer_1 = sub.subnets[1]['subnets']
     expect_0 = ['10.100.0.0/25',   '10.100.0.128/25', '10.100.1.0/25']
@@ -52,7 +52,7 @@ def test_layer_25():
 
 
 def test_layer_26():
-    sub    = Subnetcalc( generate_cfg(26, 26) )
+    sub    = Subnetcalc( _generate_cfg(26, 26) )
     layer_0 = sub.subnets[0]['subnets']
     layer_1 = sub.subnets[1]['subnets']
     expect_0 = ['10.100.0.0/26',   '10.100.0.64/26', '10.100.0.128/26']
@@ -62,7 +62,7 @@ def test_layer_26():
 
 
 def test_layer_27():
-    sub    = Subnetcalc( generate_cfg(27, 27) )
+    sub    = Subnetcalc( _generate_cfg(27, 27) )
     layer_0 = sub.subnets[0]['subnets']
     layer_1 = sub.subnets[1]['subnets']
     expect_0 = ['10.100.0.0/27',  '10.100.0.32/27',  '10.100.0.64/27']
@@ -72,7 +72,7 @@ def test_layer_27():
 
 
 def test_layer_28():
-    sub    = Subnetcalc( generate_cfg(28, 28) )
+    sub    = Subnetcalc( _generate_cfg(28, 28) )
     layer_0 = sub.subnets[0]['subnets']
     layer_1 = sub.subnets[1]['subnets']
     expect_0 = ['10.100.0.0/28',  '10.100.0.16/28', '10.100.0.32/28']

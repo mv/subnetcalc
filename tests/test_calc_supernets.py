@@ -14,7 +14,7 @@ from subnetcalc.core import Subnetcalc
 
 
 # my fixture
-def generate_cfg(net1, net2, cidr=None):
+def _generate_cfg_mask(net1, net2, cidr=None):
     cfg = {
      'cidr': '10.100.0.0/16',
      'region': 'us-east-1',
@@ -39,7 +39,7 @@ def generate_cfg(net1, net2, cidr=None):
 #
 
 def test_supernet_24_to_23():
-    sub     = Subnetcalc( generate_cfg(24, 23) )
+    sub     = Subnetcalc( _generate_cfg_mask(24, 23) )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -50,7 +50,7 @@ def test_supernet_24_to_23():
     assert (layer_1 == expect_1 and layer_2 == expect_2)
 
 def test_supernet_24_to_22():
-    sub     = Subnetcalc( generate_cfg(24, 22) )
+    sub     = Subnetcalc( _generate_cfg_mask(24, 22) )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -61,7 +61,7 @@ def test_supernet_24_to_22():
     assert (layer_1 == expect_1 and layer_2 == expect_2)
 
 def test_supernet_24_to_21():
-    sub     = Subnetcalc( generate_cfg(24, 21) )
+    sub     = Subnetcalc( _generate_cfg_mask(24, 21) )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -72,7 +72,7 @@ def test_supernet_24_to_21():
     assert (layer_1 == expect_1 and layer_2 == expect_2)
 
 def test_supernet_24_to_20():
-    sub     = Subnetcalc( generate_cfg(24, 20) )
+    sub     = Subnetcalc( _generate_cfg_mask(24, 20) )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -85,7 +85,7 @@ def test_supernet_24_to_20():
 
 
 def test_supernet_23_to_22():
-    sub     = Subnetcalc( generate_cfg(23, 22) )
+    sub     = Subnetcalc( _generate_cfg_mask(23, 22) )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -96,7 +96,7 @@ def test_supernet_23_to_22():
     assert (layer_1 == expect_1 and layer_2 == expect_2)
 
 def test_supernet_23_to_21():
-    sub     = Subnetcalc( generate_cfg(23, 21) )
+    sub     = Subnetcalc( _generate_cfg_mask(23, 21) )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -107,7 +107,7 @@ def test_supernet_23_to_21():
     assert (layer_1 == expect_1 and layer_2 == expect_2)
 
 def test_supernet_23_to_20():
-    sub     = Subnetcalc( generate_cfg(23, 20) )
+    sub     = Subnetcalc( _generate_cfg_mask(23, 20) )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -119,7 +119,7 @@ def test_supernet_23_to_20():
 
 
 def test_supernet_22_to_21():
-    sub     = Subnetcalc( generate_cfg(22, 21) )
+    sub     = Subnetcalc( _generate_cfg_mask(22, 21) )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -130,7 +130,7 @@ def test_supernet_22_to_21():
     assert (layer_1 == expect_1 and layer_2 == expect_2)
 
 def test_supernet_22_to_20():
-    sub     = Subnetcalc( generate_cfg(22, 20) )
+    sub     = Subnetcalc( _generate_cfg_mask(22, 20) )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -142,7 +142,7 @@ def test_supernet_22_to_20():
 
 
 def test_supernet_21_to_20():
-    sub     = Subnetcalc( generate_cfg(21, 20) )
+    sub     = Subnetcalc( _generate_cfg_mask(21, 20) )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -154,7 +154,7 @@ def test_supernet_21_to_20():
 
 
 def test_supernet_28_to_20():
-    sub     = Subnetcalc( generate_cfg(28, 20) )
+    sub     = Subnetcalc( _generate_cfg_mask(28, 20) )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -166,7 +166,7 @@ def test_supernet_28_to_20():
 
 
 def test_supernet_28_to_20_cidr_1():
-    sub     = Subnetcalc( generate_cfg(28, 20, '10.200.0.0/17') )
+    sub     = Subnetcalc( _generate_cfg_mask(28, 20, '10.200.0.0/17') )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
@@ -177,7 +177,7 @@ def test_supernet_28_to_20_cidr_1():
     assert (layer_1 == expect_1 and layer_2 == expect_2)
 
 def test_supernet_28_to_20_cidr_2():
-    sub     = Subnetcalc( generate_cfg(28, 20, '10.200.128.0/17') )
+    sub     = Subnetcalc( _generate_cfg_mask(28, 20, '10.200.128.0/17') )
     layer_1 = sub.subnets[1]['subnets']
     layer_2 = sub.subnets[2]['subnets']
 
