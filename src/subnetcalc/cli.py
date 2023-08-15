@@ -73,7 +73,7 @@ def run(myargs=None):  # for testing...
     print(''); parser.print_usage(); print('')
     return 1
 
-  # debug stuff
+  # verbose stuff
   if args.verbose:
     print('## File   : ', args.filename )
     print('## Verbose: ', args.verbose )
@@ -82,15 +82,11 @@ def run(myargs=None):  # for testing...
     pp(cfg, width=120)
 
 
-  # Part 3: Subnetcalc
+  # Part 4: Subnetcalc
   sub = Subnetcalc(cfg, args)
 
-  # Output
-  if args.output == 'text':
-    print(sub.output_text())
-  elif args.output == 'tf':
-    print(sub.output_terraform())
-  else:
-    print(sub.output_json())
+  if args.output == 'text': print(sub.output_text())
+  elif args.output == 'tf': print(sub.output_terraform())
+  else                    : print(sub.output_json())
 
   return
