@@ -12,12 +12,11 @@ _pkg_version := $(shell bin/subnetcalc -V)
 ### goals/targets/tasks
 ### (.PHONY: target is not a file, but a 'task')
 ###
-_goals_std: help clean venv venv-clean test tests
+_goals_std: help clean venv venv-clean test tests clean-all
 _goals_pip: pip  pip-dev  pip-editable pip-editable-clean
 _goals_pkg: pkg  pkg-list pkg-latest   pkg-prerelease pkg-prerelease-delte
 _goals_img: img  img-beta img-beta-run img-latest img-latest-run img-clean
-_goals_all: _goals_std _goals_pip _goals_pkg _goals_img
-.PHONY:     _goals_all
+.PHONY: _goals_std _goals_pip _goals_pkg _goals_img tests
 .DEFAULT_GOAL:= help
 
 
@@ -40,10 +39,6 @@ clean:	## - Cleanup: pycache stuff
 	rm -rf dist/ build/ *.gz *.zip
 	rm -rf src/*.egg*
 	rm -rf src/*/*.egg*
-
-clean-all: ## - Cleanup +img +venv
-	clean img-clean venv-clean
-
 
 ################################################################################
 venv:   ## - virtualenv: create
@@ -74,16 +69,22 @@ pip-editable-clean: ## - Pip: uninstall editable
 
 ################################################################################
 test:   ## - Test: pytest
-	coverage run --source=subnetcalc -m \
-	pytest tests/ -v --color=yes --no-header --no-summary -p no:sugar && \
-	coverage report -m
+	pytest tests/ -v -l
+
 test-console: ## - Test: pytest -k console
-	pytest tests/ -v -k console -s
+	pytest tests/ -v -k console -s -l
 
 
 tests:  ## - Test: pytest most silent
-	pytest tests/ --color=no --no-header --no-summary
+	pytest tests/ --color=no --no-header --no-summary -q
 
+
+testc:  ## - Test: pytest + coverage
+	coverage run --source=subnetcalc -m \
+	pytest tests/ && \
+	coverage report -m
+
+#	pytest tests/ -v --color=yes --no-header --no-summary -p no:sugar && \
 
 ################################################################################
 pkg:	## - Pkg: create in dist/
