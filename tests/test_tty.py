@@ -26,7 +26,7 @@ def test_tty_stdin():
   assert _out == expect
 
 
-def test_tty_cmd():
+def test_tty_cmd(pytestconfig):
 
   cmd =  'python3 -c \'import sys;print(f"[isatty:{sys.stdin.isatty()}]",end="")\''
 
@@ -41,6 +41,7 @@ def test_tty_cmd():
 
     print(f'\n ## Detected: _out = {_out}')
     print(f" ## Warning: Used 'pytest -s'. Value should really be 'expect = FALSE'")
+    print(f" ## Option: [--capture {pytestconfig.getoption('capture')}]")
 
   else:
     # pytest default: makes tty() 'False'
