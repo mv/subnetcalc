@@ -31,76 +31,51 @@ def generate_cfg(net0, net1, cidr=None):
     return cfg
 
 
-def test_layer_24_0():
+def test_layer_24():
     sub    = Subnetcalc( generate_cfg(24, 24) )
-    result = sub.subnets[0]['subnets']
-    expect = ['10.100.0.0/24', '10.100.1.0/24', '10.100.2.0/24']
+    layer_0 = sub.subnets[0]['subnets']
+    layer_1 = sub.subnets[1]['subnets']
+    expect_0 = ['10.100.0.0/24', '10.100.1.0/24', '10.100.2.0/24']
+    expect_1 = ['10.100.3.0/24', '10.100.4.0/24', '10.100.5.0/24']
 
-    assert result == expect
-
-def test_layer_24_1():
-    sub    = Subnetcalc( generate_cfg(24, 24) )
-    result = sub.subnets[1]['subnets']
-    expect = ['10.100.3.0/24', '10.100.4.0/24', '10.100.5.0/24']
-
-    assert result == expect
+    assert (layer_0 == expect_0 and layer_1 == expect_1)
 
 
-def test_layer_25_0():
+def test_layer_25():
     sub    = Subnetcalc( generate_cfg(25, 25) )
-    result = sub.subnets[0]['subnets']
-    expect = ['10.100.0.0/25', '10.100.0.128/25', '10.100.1.0/25']
+    layer_0 = sub.subnets[0]['subnets']
+    layer_1 = sub.subnets[1]['subnets']
+    expect_0 = ['10.100.0.0/25',   '10.100.0.128/25', '10.100.1.0/25']
+    expect_1 = ['10.100.1.128/25', '10.100.2.0/25'  , '10.100.2.128/25']
 
-    assert result == expect
-
-def test_layer_25_1():
-    sub    = Subnetcalc( generate_cfg(25, 25) )
-    result = sub.subnets[1]['subnets']
-    expect = ['10.100.1.128/25', '10.100.2.0/25', '10.100.2.128/25']
-
-    assert result == expect
+    assert (layer_0 == expect_0 and layer_1 == expect_1)
 
 
-def test_layer_26_0():
+def test_layer_26():
     sub    = Subnetcalc( generate_cfg(26, 26) )
-    result = sub.subnets[0]['subnets']
-    expect = ['10.100.0.0/26', '10.100.0.64/26', '10.100.0.128/26']
+    layer_0 = sub.subnets[0]['subnets']
+    layer_1 = sub.subnets[1]['subnets']
+    expect_0 = ['10.100.0.0/26',   '10.100.0.64/26', '10.100.0.128/26']
+    expect_1 = ['10.100.0.192/26', '10.100.1.0/26',  '10.100.1.64/26']
 
-    assert result == expect
-
-def test_layer_26_1():
-    sub    = Subnetcalc( generate_cfg(26, 26) )
-    result = sub.subnets[1]['subnets']
-    expect = ['10.100.0.192/26', '10.100.1.0/26', '10.100.1.64/26']
-
-    assert result == expect
+    assert (layer_0 == expect_0 and layer_1 == expect_1)
 
 
-def test_layer_27_0():
+def test_layer_27():
     sub    = Subnetcalc( generate_cfg(27, 27) )
-    result = sub.subnets[0]['subnets']
-    expect = ['10.100.0.0/27', '10.100.0.32/27', '10.100.0.64/27']
+    layer_0 = sub.subnets[0]['subnets']
+    layer_1 = sub.subnets[1]['subnets']
+    expect_0 = ['10.100.0.0/27',  '10.100.0.32/27',  '10.100.0.64/27']
+    expect_1 = ['10.100.0.96/27', '10.100.0.128/27', '10.100.0.160/27']
 
-    assert result == expect
-
-def test_layer_27_1():
-    sub    = Subnetcalc( generate_cfg(27, 27) )
-    result = sub.subnets[1]['subnets']
-    expect = ['10.100.0.96/27', '10.100.0.128/27', '10.100.0.160/27']
-
-    assert result == expect
+    assert (layer_0 == expect_0 and layer_1 == expect_1)
 
 
-def test_layer_28_0():
+def test_layer_28():
     sub    = Subnetcalc( generate_cfg(28, 28) )
-    result = sub.subnets[0]['subnets']
-    expect = ['10.100.0.0/28', '10.100.0.16/28', '10.100.0.32/28']
+    layer_0 = sub.subnets[0]['subnets']
+    layer_1 = sub.subnets[1]['subnets']
+    expect_0 = ['10.100.0.0/28',  '10.100.0.16/28', '10.100.0.32/28']
+    expect_1 = ['10.100.0.48/28', '10.100.0.64/28', '10.100.0.80/28']
 
-    assert result == expect
-
-def test_layer_28_1():
-    sub    = Subnetcalc( generate_cfg(28, 28) )
-    result = sub.subnets[1]['subnets']
-    expect = ['10.100.0.48/28', '10.100.0.64/28', '10.100.0.80/28']
-
-    assert result == expect
+    assert (layer_0 == expect_0 and layer_1 == expect_1)

@@ -1,3 +1,4 @@
+import pytest
 
 from subnetcalc.core import Subnetcalc
 
@@ -8,14 +9,14 @@ from subnetcalc.core import Subnetcalc
 ## WHERE
 ##   - each layer may have a different number of 'azs'
 ## THEN
-##   - calculate max number of 'azs' accordingly
+##   - return one list defined by 'max' value of 'azs' from all layers
 
 
 def generate_cfg(region, az0=None, az1=None):
     cfg = {
      'cidr': '10.100.0.0/16',
      'region': 'us-east-1',
-     'subnets': [{'layer': '0', 'name': 'layer_0', 'netmask': '24', 'azs': '2'},
+     'subnets': [{'layer': '0', 'name': 'layer_0', 'netmask': '24', 'azs': '3'},
                  {'layer': '1', 'name': 'layer_1', 'netmask': '24', 'azs': '3'},
                  {'layer': '2', 'name': 'layer_2', 'netmask': '24', 'azs': '3'}]
     }
@@ -30,20 +31,17 @@ def generate_cfg(region, az0=None, az1=None):
     return cfg
 
 
-def test_az_sa_east_1_3():
-    cfg = generate_cfg('sa-east-1', 3, 3)
-    sub = Subnetcalc(cfg)
+_params = [('sa-east-1' , 3),
+           ('us-east-2' , 4),
+           ('us-east-1' , 5),
+           ('ap-north-1', 3)]
 
-    result = sub.azs
-    expect =  ['sa-east-1a', 'sa-east-1b', 'sa-east-1c']
+@pytest.mark.parametrize('region, azs', _params)
+def test_azs(region,azs):
 
-    assert result == expect
+    suffix = 'abcdefghijklmnopqrstuvwxyz'
+    expect = [ f'{region}{suffix[i]}' for i in range(0, azs) ]
 
-def test_az_us_east_2_5():
-    cfg = generate_cfg('us-east-2', 3, 5)
-    sub = Subnetcalc(cfg)
+    sub = Subnetcalc(generate_cfg(region,azs))
 
-    result = sub.azs
-    expect =  ['us-east-2a', 'us-east-2b', 'us-east-2c', 'us-east-2d', 'us-east-2e' ]
-
-    assert result == expect
+    assert expect == sub.azs
