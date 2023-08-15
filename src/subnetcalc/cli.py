@@ -70,7 +70,6 @@ def run(myargs=None):  # for testing...
   # Part 2: filename
   if   (sys.stdin.isatty()) and (args.filename):                  # no '|'    + filename   : use filename
     logging.info( f'Filename: [{args.filename}]' )
-    logging.info("Using STDIN and option '-f|--filename'. Argument '-f' will take precedence.")
   elif (sys.stdin.isatty() is False) and (args.filename):         # using '|' + filename   : use filename
     logging.info( f'Filename: [{args.filename}]' )
     logging.info("Using STDIN and option '-f|--filename'. Argument '-f' will take precedence.")

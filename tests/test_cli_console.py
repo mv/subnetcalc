@@ -1,11 +1,13 @@
 
 import sys
-import pytest
 import re
+import subprocess
+
+import pytest
 
 #
-# pytest/fixture/script_runner:
-#   https://pypi.org/project/pytest-console-scripts/
+# standard library: subprocess
+#   https://docs.python.org/3/library/subprocess.html#
 #
 
 _params_out = [
@@ -43,14 +45,13 @@ _params_err = [
 
 
 @pytest.mark.parametrize('args', _params_out)
-@pytest.mark.script_launch_mode('subprocess')
-def test_console_out(script_runner, args):
+def test_console_out(args):
   """call 'bin/subnetcalc' with 'args'"""
 
   cmd     = args[0]
   pattern = args[1] # r'': use 'raw' to scape '[' and avoid regex errors
 
-  _res = script_runner.run( cmd, shell=True, check=True)
+  _res = subprocess.run(cmd, shell=True, capture_output=True, text=True)
   _out = _res.stdout
   _err = _res.stderr
   _ret = _res.returncode
@@ -60,14 +61,13 @@ def test_console_out(script_runner, args):
 
 
 @pytest.mark.parametrize('args', _params_err)
-@pytest.mark.script_launch_mode('subprocess')
-def test_console_err(script_runner, args):
+def test_console_err(args):
   """pipe to 'bin/subnetcalc' with '-f' """
 
   cmd     = args[0]
   pattern = args[1]
 
-  _res = script_runner.run( cmd, shell=True, check=True)
+  _res = subprocess.run(cmd, shell=True, capture_output=True, text=True)
   _out = _res.stdout
   _err = _res.stderr
   _ret = _res.returncode
@@ -75,14 +75,14 @@ def test_console_err(script_runner, args):
   assert re.search(pattern, _err, re.M)
 
 
-@pytest.mark.script_launch_mode('subprocess')
-def test_console_noargs(script_runner):
+
+def test_console_noargs():
   """'bin/subnetcalc' with no args """
 
   cmd     = 'bin/subnetcalc'
   pattern = r'error: No input given.'
 
-  _res = script_runner.run( cmd, shell=True, check=False)
+  _res = subprocess.run(cmd, shell=True, capture_output=True, text=True)
   _out = _res.stdout
   _err = _res.stderr
   _ret = _res.returncode
