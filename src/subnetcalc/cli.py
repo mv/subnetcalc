@@ -27,9 +27,16 @@ def run(myargs=None):  # for testing...
              epilog=' Example: cat config/vpc-edge.json | %(prog)s -o tf > vpc-edge.tf'
            )
 
+  # sys.stdin.isatty():
+  #   True: using '-f'
+  #   False: using '|'
+  # Example:
+  #   $ python -c 'import sys; print sys.stdin.isatty()'        # True
+  #   $ echo | python -c 'import sys; print sys.stdin.isatty()' # False
+
 # parser.add_argument("filename",         help="config JSON file to be processed", type=argparse.FileType('r'), default=(False if sys.stdin.isatty() else sys.stdin))
 # parser.add_argument("filename"        , help="config JSON file to be processed", default=None )
-  parser.add_argument("-f", "--filename", help="JSON file to be processed", type=argparse.FileType('r'), default=sys.stdin)
+  parser.add_argument("-f", "--filename", help="JSON file to be processed", type=argparse.FileType('r'), default=None )
   parser.add_argument("-c", "--cidr",     help="use given CIDR and overwrites CIDR from config JSON", default=None )
   parser.add_argument("-r", "--region",   help="use given REGION and overwrites REGION from config JSON", default=None )
   parser.add_argument("-o", "--output",   help="output format: json, terraform or text. Default is 'json'", default='json', choices=['json', 'tf', 'text'] )
@@ -41,13 +48,6 @@ def run(myargs=None):  # for testing...
 
   args = parser.parse_args(myargs)
 
-  # if 'stdin' is a 'tty' instead of a 'pipe'
-  # $ python -c 'import sys; print sys.stdin.isatty()'        # True
-  # $ echo | python -c 'import sys; print sys.stdin.isatty()' # False
-  if sys.stdin.isatty():
-    print(''); parser.print_usage(); print('')
-    return 1
-
 
   ##
   ## Run
@@ -58,7 +58,15 @@ def run(myargs=None):  # for testing...
   logging.info('Log: enabled')
 
 
-  # Part 2: config
+  # Part 2: read from STDIN
+  # No name given + using '|': will read from 'sys.stdin'
+  if (args.filename is None) and (sys.stdin.isatty() is False):
+    args.filename = sys.stdin
+  else:
+    logging.warning("Using STDIN and option '-f|--filename'. Argument '-f' will take precedence.")
+
+
+  # Part 3: config
   try:
     cfg = json.loads( args.filename.read() )
   except:
