@@ -77,6 +77,8 @@ test:   ## - Test: pytest
 	coverage run --source=subnetcalc -m \
 	pytest tests/ -v --color=yes --no-header --no-summary -p no:sugar && \
 	coverage report -m
+test-console: ## - Test: pytest -k console
+	pytest tests/ -v -k console -s
 
 
 tests:  ## - Test: pytest most silent
