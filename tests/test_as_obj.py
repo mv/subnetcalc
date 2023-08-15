@@ -9,6 +9,10 @@ cfg = {
              {'layer': '2', 'name': 'database_subnets', 'netmask': '24', 'azs': '3'}
 ]}
 
+## GIVEN a config 'cfg'
+## WHERE 'sub' is created as an obj
+## THEN  'sub' properties must be properly set
+## AND   'sub' outputs must be properly printed
 sub = Subnetcalc(cfg)
 
 
@@ -37,7 +41,7 @@ def test_obj_str():
     assert type(var) is str
 
 
-def test_output_tf():
+def test_obj_output_tf():
     expect = """
   ## Terraform output
 
@@ -54,7 +58,7 @@ def test_output_tf():
     assert expect == out
 
 
-def test_output_text():
+def test_obj_output_text():
     expect = """
 ## Text output
 
@@ -70,7 +74,7 @@ layer: 2 - database_subnets   : ["10.100.6.0/24", "10.100.7.0/24", "10.100.8.0/2
     assert expect == out
 
 
-def test_output_json():
+def test_obj_output_json():
     expect = """\
 {'cidr': '10.100.0.0/16',
  'region': 'us-east-1',

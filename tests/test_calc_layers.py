@@ -1,14 +1,16 @@
 
 from subnetcalc.core import Subnetcalc
 
-##
 ## Scenarios: layers
+##
+## GIVEN
 ##   - 2 successive layers of same size
+## WHERE
 ##   - layer_xx_0: first layer
 ##   - layer_xx_1: second layer
+## THEN
 ##   - second layer must continue in the same size
 ##     from the last subnet of first layer
-##
 
 
 def generate_cfg(net0, net1, cidr=None):
@@ -19,9 +21,11 @@ def generate_cfg(net0, net1, cidr=None):
                  {'layer': '1', 'name': 'layer_1', 'netmask': '24', 'azs': '3'}]
     }
 
+    # injects 'net0' and 'net1' from each specific test
     cfg['subnets'][0]['netmask'] = str(net0)
     cfg['subnets'][1]['netmask'] = str(net1)
 
+    # inject 'cidr' if provided
     if cidr: cfg['cidr'] = cidr
 
     return cfg
