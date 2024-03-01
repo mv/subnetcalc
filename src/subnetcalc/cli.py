@@ -92,6 +92,14 @@ def run(myargs=None):  # for testing...
     print( f'\nerror: No input given.\n' )
     return 2
 
+  # Part 4: 'cidr' is optional in JSON if CLI option is given
+  if  cfg.get('cidr', None) == None \
+  and args.cidr == None:
+    logging.exception('cidr: no value given')
+    print( f'\nerror: cidr: no value given in CLI or in JSON file.\n' )
+    return 3
+
+
   # verbose stuff
   if args.verbose:
     print('## Config:')

@@ -1,0 +1,8 @@
+{
+  "region": "us-east-1",
+  "subnets": [
+    { "layer": "0", "name": "public_subnets",   "netmask": "24", "azs": "3" },
+    { "layer": "1", "name": "private_subnets",  "netmask": "24", "azs": "3" },
+    { "layer": "2", "name": "database_subnets", "netmask": "24", "azs": "3" }
+  ]
+}

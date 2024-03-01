@@ -18,7 +18,7 @@ class Subnetcalc:
     self.cfg  = cfg
     self.args = args
 
-    self.cidr    = self.cfg['cidr']
+    self.cidr    = self.cfg.get('cidr', None)  # may be absent
     self.region  = self.cfg['region']
     self.verbose = False
 
