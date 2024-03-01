@@ -10,7 +10,8 @@ import sys
 import argparse
 import json
 import logging
-from pprint import pp
+#from pprint import pp
+from pprint import pprint as pp
 
 import subnetcalc
 from   .core    import Subnetcalc

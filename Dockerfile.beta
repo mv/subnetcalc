@@ -17,6 +17,7 @@ COPY Makefile              /build/
 WORKDIR /build
 
 RUN make pip pip-dev
+RUN apk add bash
 
 ENV PATH=/build/bin:${PATH}
 ENV PS1="\u@\h:\w\n\$ "

@@ -23,5 +23,6 @@ import subnetcalc
 #   '/Users/myuser/work/subnetcalc/.venv/lib/python3.11/site-packages']
 #
 
-from pprint import pp
+#from pprint import pp
+from pprint import pprint as pp
 pp(sys.path)
