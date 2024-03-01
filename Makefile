@@ -6,22 +6,12 @@ _venv := .venv
 _python_version := $(shell python -V)
 
 _pkg_repo = pismo/pismo-subnetcalc
-#pkg_version := $(shell bin/subnetcalc -V)
 _pkg_version := $(shell awk -F" = " '/version/ {print $$2}' src/subnetcalc/__init__.py | tr -d "'")
 
-###
-### goals/targets/tasks
-### (.PHONY: target is not a file, but a 'task')
-###
-_goals_std: help clean venv venv-clean test tests clean-all
-_goals_pip: pip  pip-dev  pip-editable pip-editable-clean
-_goals_pkg: pkg  pkg-list pkg-latest   pkg-prerelease pkg-prerelease-delte
-_goals_img: img  img-beta img-beta-run img-latest img-latest-run img-clean
-.PHONY: _goals_std _goals_pip _goals_pkg _goals_img tests
 .DEFAULT_GOAL:= help
 
-
 ################################################################################
+.PHONY: help
 help:   ## - Default goal: list of targets in Makefile
 	@echo
 	@echo "  ## OS             [$(_os)]"
@@ -35,6 +25,7 @@ help:   ## - Default goal: list of targets in Makefile
 	    | sort
 	@echo
 
+.PHONY: clean
 clean:	## - Cleanup: pycache stuff
 	rm -rf .pytest_cache .ipynb_checkpoints
 	rm -rf dist/ build/ *.gz *.zip
@@ -42,44 +33,54 @@ clean:	## - Cleanup: pycache stuff
 	rm -rf src/*/*.egg*
 
 ################################################################################
+.PHONY: venv
 venv:   ## - virtualenv: create
 	virtualenv $(_venv)        && \
 	source $(_venv)/bin/activate   && \
 	echo pip3 install --upgrade pip
 
+.PHONY: venv-clean
 venv-clean: ## - virtualenv: rm
 	/bin/rm -rf $(_venv)
 
 
 ################################################################################
+.PHONY: pip
 pip:    ## - Pip: install from requirements.txt
 	pip3 install --upgrade pip && \
 	pip3 install -r requirements.txt
 
 
+.PHONY: pip-dev
 pip-dev: ## - Pip: install from requirements-dev.txt
 	pip3 install -r requirements-dev.txt
 
 
+.PHONY: pip-editable
 pip-editable: ## - Pip: install editable
 	pip3 install -e .
 
+.PHONY: pip-editable-clean
 pip-editable-clean: ## - Pip: uninstall editable
 	pip3 uninstall subnetcalc
 
 
 ################################################################################
+.PHONY: test
 test:   ## - Test: pytest
 	pytest tests/ -v -l
 
+.PHONY: test-console
 test-console: ## - Test: pytest -k console
 	pytest tests/ -v -k console -s -l
 
 
+.PHONY: tests
 tests:  ## - Test: pytest most silent
 	pytest tests/ --color=no --no-header --no-summary -q
 
 
+.PHONY: testc
 testc:  ## - Test: pytest + coverage
 	coverage run --source=subnetcalc -m \
 	pytest tests/ && \
@@ -88,58 +89,70 @@ testc:  ## - Test: pytest + coverage
 #	pytest tests/ -v --color=yes --no-header --no-summary -p no:sugar && \
 
 ################################################################################
+.PHONY: pkg
 pkg:	## - Pkg: create in dist/
 	python setup.py sdist bdist_wheel
 
+.PHONY: pkg-list
 pkg-list: ## - Pkg: GitHub/release view
 	gh release list --repo $(_pkg_repo)
 
+.PHONY: pkg-latest
 pkg-latest: ## - Pkg: GitHub/release upload as latest
 	gh release create --repo $(_pkg_repo) \
 	v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
 	--title 'Version: v$(_pkg_version)' --notes '' --latest
 
+.PHONY: pkg-prerelease
 pkg-prerelease: ## - Pkg: GitHub/release upload as pre-release
 	gh release create --repo $(_pkg_repo) \
 	v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
 	--title 'Version: v$(_pkg_version)' --notes '' --prerelease
 
+.PHONY: pkg-release-delete
 pkg-release-delete: ## - Pkg: GitHub/release: FIX
 	@echo
 	@echo gh release delete --repo $(_pkg_repo) v$(_pkg_version)
 	@echo
 
 ################################################################################
+.PHONY: img
 img: ## - Docker images
 	docker images
 
+.PHONY: img-latest
 img-latest: ## - Docker build: latest
 	docker build -f Dockerfile.latest -t subnetcalc:latest . ;\
 	docker images | head -4 ;\
 	docker images | grep latest
 
+.PHONY: img-latest-run
 img-latest-run: ## - Docker run: latest
 	docker run -ti --rm \
 	-v .:/work    \
 	--name latest \
 	subnetcalc:latest /work/data/example-1.json -w 120 -l
 
+.PHONY: img-beta
 img-beta: ## - Docker build: beta
 	docker build -f Dockerfile.beta -t subnetcalc:beta . ;\
 	docker images | head -4 ;\
 	docker images | grep beta
 
+.PHONY: img-beta-run
 img-beta-run: ## - Docker run: beta
 	docker run -ti --rm \
 	-v .:/work  \
 	--name beta subnetcalc:beta /bin/bash
 
+.PHONY: img-beta-test
 img-beta-test: ## - Docker run: beta + tests
 	docker run -ti --rm     \
 	-v ./data:/build/data   \
 	-v ./tests:/build/tests \
 	--name beta subnetcalc:beta make test tests
 
+.PHONY: img-clean
 img-clean: ## - Docker rmi: untagged
 	docker rmi $$(docker images -f "dangling=true" -q) ;\
 	docker images
