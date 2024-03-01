@@ -1,0 +1,10 @@
+{
+  "cidr": "10.100.128.0/22" ,
+  "region": "us-east-2",
+  "subnets": [
+    { "layer": "0", "name": "public_subnets"    , "netmask": "26", "azs": "3" },
+    { "layer": "1", "name": "private_subnets"   , "netmask": "26", "azs": "3" },
+    { "layer": "2", "name": "tgw_attach_subnets", "netmask": "28", "azs": "3" },
+    { "layer": "3", "name": "free"              , "netmask": "26", "azs": "3" }
+  ]
+}
