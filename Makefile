@@ -93,6 +93,12 @@ testc:  ## - Test: pytest + coverage
 pkg:	## - Pkg: create in dist/
 	python setup.py sdist bdist_wheel
 
+.PHONY: pkg-local
+pkg-local: ## - Pkg local: pkg + pip-editable
+	make pkg
+	make pip-editable
+	pip list
+
 .PHONY: pkg-list
 pkg-list: ## - Pkg: GitHub/release view
 	gh release list --repo $(_pkg_repo)
