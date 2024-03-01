@@ -209,11 +209,11 @@ class Subnetcalc:
 
   def output_json(self):
 
-    if self.args == None:
+    if self.args == None:             # default width
       _width = 80
-    elif int(self.args.width) < 40:
+    elif int(self.args.width) < 40:   # avoid too narrow
       _width = 40
-    elif int(self.args.width) > 180:
+    elif int(self.args.width) > 180:  # avoid too wide
       _width = 180
     else:
       _width = int(self.args.width)
