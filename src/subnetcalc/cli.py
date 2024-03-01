@@ -43,7 +43,7 @@ def run(myargs=None):  # for testing...
   parser.add_argument("-o", "--output",   help="output format: json, terraform or text. Default is 'json'", default='json', choices=['json', 'tf', 'text'] )
   parser.add_argument("-w", "--width",    help="json width between 40 and 180. Default is 80.", default='80')
   parser.add_argument("-v", "--verbose",  help="verbose output", action="store_true", default=False)
-  parser.add_argument("-V", "--version",  help="show version",   action="version", version=f'%(prog)s {subnetcalc.__version__}')
+  parser.add_argument("-V", "--version",  help="show version",   action="version", version=f'%(prog)s v{subnetcalc.__version__}')
   parser.add_argument("-l", "--log",      help="log enable. Default is 'False'", action="store_true", default=False)
   parser.add_argument("-ll","--loglevel", help="log level. Default is 'info'", default='info', choices=['info', 'debug'])
 
