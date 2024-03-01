@@ -224,7 +224,12 @@ class Subnetcalc:
               'region': self.region,
               'azs': self.azs,
               'subnets': self.subnets }
-    _output = pp.pformat( _data, width=_width, sort_dicts=False ) + '\n'
+
+    # Use pp to format a dict into a nice text
+    _display = pp.pformat( _data, width=_width, sort_dicts=False ) + '\n'
+
+    # dict into json
+    _output = _display.replace("'", '"')
 
     if self.verbose:
       _output += '\n'

@@ -18,7 +18,7 @@ _params_out = [
 
   pytest.param( ['bin/subnetcalc -f data/default.json -v -o tf'     , r'azs  = \["us-east-1a", "us-east-1b", "us-east-1c"\]' ], id='filename_tf'  ),
   pytest.param( ['bin/subnetcalc -f data/default.json -v -o text'   , r'azs  : \["us-east-1a", "us-east-1b", "us-east-1c"\]' ], id='filename_text'),
-  pytest.param( ['bin/subnetcalc -f data/default.json -v -o json'   , r"'azs': \['us-east-1a', 'us-east-1b', 'us-east-1c'\],"], id='filename_json'),
+  pytest.param( ['bin/subnetcalc -f data/default.json -v -o json'   , r'"azs": \["us-east-1a", "us-east-1b", "us-east-1c"\]' ], id='filename_json'),
 
   ## GIVEN 'bin/subnetcalc' accepts input using '|' as input
   ## WHERE '|' is a pipe
@@ -26,7 +26,7 @@ _params_out = [
 
   pytest.param( ['cat data/default.json | bin/subnetcalc -v -o tf'  , r'azs  = \["us-east-1a", "us-east-1b", "us-east-1c"\]' ], id='stdin_tf'  ),
   pytest.param( ['cat data/default.json | bin/subnetcalc -v -o text', r'azs  : \["us-east-1a", "us-east-1b", "us-east-1c"\]' ], id='stdin_text'),
-  pytest.param( ['cat data/default.json | bin/subnetcalc -v -o json', r"'azs': \['us-east-1a', 'us-east-1b', 'us-east-1c'\],"], id='stdin_json'),
+  pytest.param( ['cat data/default.json | bin/subnetcalc -v -o json', r'"azs": \["us-east-1a", "us-east-1b", "us-east-1c"\]' ], id='stdin_json'),
 
   ## GIVEN 'bin/subnetcalc' accepts input from STDIN
   ## WHERE STDIN is given via a '|' pipe
