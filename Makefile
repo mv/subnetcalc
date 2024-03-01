@@ -6,7 +6,8 @@ _venv := .venv
 _python_version := $(shell python -V)
 
 _pkg_repo = pismo/pismo-subnetcalc
-_pkg_version := $(shell bin/subnetcalc -V)
+#pkg_version := $(shell bin/subnetcalc -V)
+_pkg_version := $(shell awk -F" = " '/version/ {print $$2}' src/subnetcalc/__init__.py | tr -d "'")
 
 ###
 ### goals/targets/tasks
@@ -23,11 +24,11 @@ _goals_img: img  img-beta img-beta-run img-latest img-latest-run img-clean
 ################################################################################
 help:   ## - Default goal: list of targets in Makefile
 	@echo
-	@echo "  ## OS: [$(_os)]"
-	@echo "  ## Python Version: [$(_python_version)]"
-	@echo "  ## Virtualenv : [$(_venv)]"
-	@echo "  ## Pkg Repo   : [$(_pkg_repo)]"
-	@echo "  ## Pkg Version: [$(_pkg_version)]"
+	@echo "  ## OS             [$(_os)]"
+	@echo "  ## Python Version [$(_python_version)]"
+	@echo "  ## Virtualenv     [$(_venv)]"
+	@echo "  ## Pkg Repo       [$(_pkg_repo)]"
+	@echo "  ## Pkg Version    [$(_pkg_version)]"
 	@echo
 	@grep -E '^[a-zA-Z][a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 	    | awk 'BEGIN {FS = ":.*?## "}; {printf "  make \033[01;33m%-20s\033[0m %s\n", $$1, $$2}' \
