@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+#[tool.setuptools.packages.find]
+
+
+[project]
+name = "subnetcalc"
+description = "Subnetcalc: A command line utility to calculate VPC subnets organized in layers of different sizes."
+
+authors = [ { name='Mv/Marcus Ferreira', email='marcus.ferreira@pismo.io' } ]
+
+version = "0.2.2.1"
+
+requires-python = ">=3.11"
+
+readme = "README.md"
+#dependencies = [ "" ]
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    'Programming Language :: Python :: 3.11',
+    "Operating System :: OS Independent",
+    "License :: Private :: Copyright by Pismo. All rights reserved.",
+]
+
+[project.urls]
+Homepage = "https://github.com/pismo/pismo-subnetcalc"
+Issues = "https://github.com/pismo/pismo-subnetcalc/issues"
+
+[project.scripts]
+subnetcalc = "subnetcalc:cli.main"

@@ -18,7 +18,14 @@ from   .core    import Subnetcalc
 from   .logging import log_init
 
 
-def run(myargs=None):  # for testing...
+# entrypoint for CLI
+def main():
+  myargs = sys.argv[1:] # remove '0'/progname
+  return run(myargs)
+
+
+# entrypoint for test/ suite...
+def run(myargs=None):
   ##
   ## CLI args
   ##

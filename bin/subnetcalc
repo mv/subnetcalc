@@ -10,8 +10,15 @@
 #   cat data/default.json | subnetcalc.py -o tf -v -l
 #
 
+#
+# pkg build adjustments
+#   Legacy:  setup.py        Script: use literal:   'bin/subnetcalc'
+#   Current: pyproject.toml  Script: generated from 'src/subnetcalc/main_cli.py'
+#
+
 import sys
 import os
+
 
 try:
   import subnetcalc
@@ -20,12 +27,6 @@ except ImportError:
   import subnetcalc
 
 
-def main():
-  myargs = sys.argv[1:] # remove '0'
-  result = subnetcalc.cli.run(myargs)
-  return result
-
-
 # https://docs.python.org/3/library/__main__.html#packaging-considerations
 if __name__ == '__main__':
-  sys.exit( main() )
+  sys.exit( subnetcalc.cli.main() )

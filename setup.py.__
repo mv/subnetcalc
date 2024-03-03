@@ -10,7 +10,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name='subnetcalc',
-    packages=find_packages(where='src'),
+    packages=find_packages(where='src'),,
     package_dir={'': 'src'},
 
     version='0.2.2',

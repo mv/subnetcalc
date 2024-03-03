@@ -97,6 +97,10 @@ pkg:	## - Pkg: create + install from dist/
 	make pkg-dist-install
 
 
+.PHONY: pkg-build
+pkg-build: ## - Pkg: create from source in dist/
+	python3 -m build --sdist --no-isolation
+
 .PHONY: pkg-dist
 pkg-dist: ## - Pkg: create from source in dist/
 	python3 ./setup.py sdist
