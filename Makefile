@@ -92,35 +92,68 @@ testc:  ## - Test: pytest + coverage
 ################################################################################
 ##@ Packaging
 .PHONY: pkg
-pkg:	## - Pkg: create in dist/
-	python setup.py sdist bdist_wheel
+pkg:	## - Pkg: create + install from dist/
+	make pkg-dist
+	make pkg-dist-install
 
-.PHONY: pkg-local
-pkg-local: ## - Pkg local: pkg + pip-editable
-	make pkg
-	make pip-editable
-	pip list
 
-.PHONY: pkg-list
-pkg-list: ## - Pkg: GitHub/release view
+.PHONY: pkg-dist
+pkg-dist: ## - Pkg: create from source in dist/
+	python3 ./setup.py sdist
+
+.PHONY: pkg-dist-install
+pkg-dist-install: ## - Pkg: install from dist/
+	pip3 uninstall -y subnetcalc
+	pip3 install dist/subnetcalc-$(_pkg_version).tar.gz
+	@echo
+	pip3 list | egrep --color subnetcalc -B 50 -A50
+	@echo
+	subnetcalc -V
+
+.PHONY: pip-editable
+pkg-editable: ## - Pip: install as editable
+	pip3 install -e .
+	@echo
+	pip3 list | egrep --color subnetcalc -B 50 -A50
+	@echo
+	subnetcalc -V
+
+.PHONY: pip-editable-clean
+pkg-editable-clean: ## - Pip: uninstall editable
+	pip3 uninstall subnetcalc
+	@echo
+	pip3 list | egrep --color subnetcalc -B 50 -A50
+
+
+
 ################################################################################
 ##@ Packaging: Github/private
+.PHONY: gh-list
+gh-list: ## - Github: gh release: list
 	gh release list --repo $(_pkg_repo)
 
-.PHONY: pkg-latest
-pkg-latest: ## - Pkg: GitHub/release upload as latest
-	gh release create --repo $(_pkg_repo) \
-	v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
-	--title 'Version: v$(_pkg_version)' --notes '' --latest
+.PHONY: gh-create-latest
+gh-create-latest: ## - Github: gh release: create latest
+	@echo
+	@echo gh release create \
+	  --repo $(_pkg_repo) v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
+	  --title  \'Version: v$(_pkg_version)\' --notes \'\' \
+	  --latest
+	@echo
 
-.PHONY: pkg-prerelease
-pkg-prerelease: ## - Pkg: GitHub/release upload as pre-release
-	gh release create --repo $(_pkg_repo) \
-	v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
-	--title 'Version: v$(_pkg_version)' --notes '' --prerelease
 
-.PHONY: pkg-release-delete
-pkg-release-delete: ## - Pkg: GitHub/release: FIX
+.PHONY: gh-create-prerelease
+gh-create-prerelease: ## - Github: gh release: create prerelease
+	@echo
+	@echo gh release create \
+	  --repo $(_pkg_repo) v$(_pkg_version) dist/*-$(_pkg_version).*.gz \
+	  --title  \'Version: v$(_pkg_version)\' --notes \'\' \
+	  --prerelease
+	@echo
+
+
+.PHONY: gh-delete-release
+gh-delete-release: ## - Github: gh release: delete $(_pkg_version)
 	@echo
 	@echo gh release delete --repo $(_pkg_repo) v$(_pkg_version)
 	@echo
