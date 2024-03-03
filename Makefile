@@ -112,10 +112,17 @@ pkg-dist-install: ## - Pkg: install from dist/
 
 .PHONY: pip-editable
 pkg-editable: ## - Pip: install as editable
-	pip3 install -e .
+#	#pip3 install -e .
+#	#pip3 --use-pep517 install -e .
+#	@echo
+
+	@### https://github.com/pypa/setuptools/issues/3981
+	PIP_USE_PEP517=1 pip3 install --editable .
 	@echo
+
 	pip3 list | egrep --color subnetcalc -B 50 -A50
 	@echo
+
 	subnetcalc -V
 
 .PHONY: pip-editable-clean
