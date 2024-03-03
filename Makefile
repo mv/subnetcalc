@@ -164,39 +164,60 @@ gh-delete-release: ## - Github: gh release: delete $(_pkg_version)
 img: ## - Docker images
 	docker images
 
-.PHONY: img-latest
-img-latest: ## - Docker build: latest
-	docker build -f Dockerfile.latest -t subnetcalc:latest . ;\
-	docker images | head -4 ;\
-	docker images | grep latest
-
-.PHONY: img-latest-run
-img-latest-run: ## - Docker run: latest
-	docker run -ti --rm \
-	-v .:/work    \
-	--name latest \
-	subnetcalc:latest /work/data/example-1.json -w 120 -l
-
-.PHONY: img-beta
-img-beta: ## - Docker build: beta
-	docker build -f Dockerfile.beta -t subnetcalc:beta . ;\
-	docker images | head -4 ;\
-	docker images | grep beta
-
-.PHONY: img-beta-run
-img-beta-run: ## - Docker run: beta
-	docker run -ti --rm \
-	-v .:/work  \
-	--name beta subnetcalc:beta /bin/bash
-
-.PHONY: img-beta-test
-img-beta-test: ## - Docker run: beta + tests
-	docker run -ti --rm     \
-	-v ./data:/build/data   \
-	-v ./tests:/build/tests \
-	--name beta subnetcalc:beta make test tests
-
 .PHONY: img-clean
 img-clean: ## - Docker rmi: untagged
 	docker rmi $$(docker images -f "dangling=true" -q) ;\
 	docker images
+
+
+
+.PHONY: img-tst-tag
+img-tst-tag: ## - Docker tst from given 'tag'
+	docker run -ti --rm -v .:/work --name ${_tag} subnetcalc:${_tag} -f /work/data/example-1.json -w 120 -l
+	docker run -ti --rm -v .:/work --name ${_tag} subnetcalc:${_tag} -V
+
+
+.PHONY: img-alpine-dist
+img-alpine-dist: ## - Docker build: tag=alpine-dist: pkg install from dist/
+	docker build -f Dockerfile.alpine.dist-install -t subnetcalc:alpine-dist . ;\
+	docker images | egrep --color alpine-dist -B5 -A5
+
+.PHONY: img-alpine-dist-tst
+img-alpine-dist-tst: ## - Docker:  tst: tag=alpine-dist
+	make img-alpine-dist
+	_tag=alpine-dist make img-tst-tag
+
+
+.PHONY: img-alpine-gh
+img-alpine-gh: ## - Docker build: tag=alpine-gh: pkg install from gh/release/download
+	gh release --repo pismo/pismo-subnetcalc download v$(_pkg_version) --skip-existing
+	docker build -f Dockerfile.alpine.gh-install -t subnetcalc:alpine-gh . ;\
+	docker images | egrep --color alpine-gh -B5 -A5
+
+.PHONY: img-alpine-gh-tst
+img-alpine-gh-tst: ## - Docker:  tst: tag=alpine-gh
+	make img-alpine-gh
+	_tag=alpine-gh make img-tst-tag
+
+
+
+.PHONY: img-entrypoint
+img-entrypoint: ## - Docker build: tag=entrypoint
+	docker build -f Dockerfile.alpine.as-entrypoint -t subnetcalc:entrypoint . ;\
+	docker images | grep entrypoint
+
+.PHONY: img-entrypoint-tst
+img-entrypoint-tst: ## - Docker:  tst: tag=entrypoint
+	make img-entrypoint
+	_tag=entrypoint make img-tst-tag
+
+
+.PHONY: img-dev
+img-beta: ## - Docker build: beta
+	docker build -f Dockerfile.dev.from-python -t subnetcalc:dev . ;\
+	docker images | grep beta
+
+.PHONY: img-dev-run
+img-beta-run: ## - Docker run:   beta
+	docker run -ti --rm -v .:/work --name dev subnetcalc:beta /bin/bash
+

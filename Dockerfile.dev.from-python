@@ -5,6 +5,7 @@
 #   - CMD '/bin/bash' for troubleshootin
 #
 
+# Debian
 FROM python:latest
 
 COPY src   /build/src
@@ -17,7 +18,6 @@ COPY Makefile              /build/
 WORKDIR /build
 
 RUN make pip pip-dev
-RUN apk add bash
 
 ENV PATH=/build/bin:${PATH}
 ENV PS1="\u@\h:\w\n\$ "
