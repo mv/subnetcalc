@@ -20,10 +20,19 @@ help:   ## - Default goal: list of targets in Makefile
 	@echo "  ## Pkg Repo       [$(_pkg_repo)]"
 	@echo "  ## Pkg Version    [$(_pkg_version)]"
 	@echo
-	@grep -E '^[a-zA-Z][a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
-	    | awk 'BEGIN {FS = ":.*?## "}; {printf "  make \033[01;33m%-20s\033[0m %s\n", $$1, $$2}' \
-	    | sort
+#	@grep -E '^[a-zA-Z][a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+#	    | awk 'BEGIN {FS = ":.*?## "}; {printf "  make \033[01;33m%-20s\033[0m %s\n", $$1, $$2}' \
+#	    | sort
+#	@echo
+
+	@awk '\
+	  BEGIN { FS = ":.*##"; printf "\nUsage:\n  make \033[01;33m<target>\033[0m\n" }        \
+	  /^##@/                  { printf "\n\033[01;37m  %s   \033[0m\n"   , substr($$0, 5) } \
+	  /^[a-zA-Z0-9_-]+:.*?##/ { printf "  \033[01;33m  %-25s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 	@echo
+
+################################################################################
+##@ Virtualenv
 
 .PHONY: clean
 clean:	## - Cleanup: pycache stuff
@@ -56,16 +65,8 @@ pip-dev: ## - Pip: install from requirements-dev.txt
 	pip3 install -r requirements-dev.txt
 
 
-.PHONY: pip-editable
-pip-editable: ## - Pip: install editable
-	pip3 install -e .
-
-.PHONY: pip-editable-clean
-pip-editable-clean: ## - Pip: uninstall editable
-	pip3 uninstall subnetcalc
-
-
 ################################################################################
+##@ Test
 .PHONY: test
 test:   ## - Test: pytest
 	pytest tests/ -v -l
@@ -89,6 +90,7 @@ testc:  ## - Test: pytest + coverage
 #	pytest tests/ -v --color=yes --no-header --no-summary -p no:sugar && \
 
 ################################################################################
+##@ Packaging
 .PHONY: pkg
 pkg:	## - Pkg: create in dist/
 	python setup.py sdist bdist_wheel
@@ -101,6 +103,8 @@ pkg-local: ## - Pkg local: pkg + pip-editable
 
 .PHONY: pkg-list
 pkg-list: ## - Pkg: GitHub/release view
+################################################################################
+##@ Packaging: Github/private
 	gh release list --repo $(_pkg_repo)
 
 .PHONY: pkg-latest
@@ -122,6 +126,7 @@ pkg-release-delete: ## - Pkg: GitHub/release: FIX
 	@echo
 
 ################################################################################
+##@ Docker
 .PHONY: img
 img: ## - Docker images
 	docker images
