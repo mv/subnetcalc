@@ -179,7 +179,7 @@ img-tst-tag: ## - Docker tst from given 'tag'
 
 .PHONY: img-alpine-dist
 img-alpine-dist: ## - Docker build: tag=alpine-dist: pkg install from dist/
-	docker build -f Dockerfile.alpine.dist-install -t subnetcalc:alpine-dist . ;\
+	docker build -f docker/Dockerfile.alpine.dist-install -t subnetcalc:alpine-dist . ;\
 	docker images | egrep --color alpine-dist -B5 -A5
 
 .PHONY: img-alpine-dist-tst
@@ -191,7 +191,7 @@ img-alpine-dist-tst: ## - Docker:  tst: tag=alpine-dist
 .PHONY: img-alpine-gh
 img-alpine-gh: ## - Docker build: tag=alpine-gh: pkg install from gh/release/download
 	gh release --repo pismo/pismo-subnetcalc download v$(_pkg_version) --skip-existing
-	docker build -f Dockerfile.alpine.gh-install -t subnetcalc:alpine-gh . ;\
+	docker build -f docker/Dockerfile.alpine.gh-install -t subnetcalc:alpine-gh . ;\
 	docker images | egrep --color alpine-gh -B5 -A5
 
 .PHONY: img-alpine-gh-tst
@@ -203,7 +203,7 @@ img-alpine-gh-tst: ## - Docker:  tst: tag=alpine-gh
 
 .PHONY: img-entrypoint
 img-entrypoint: ## - Docker build: tag=entrypoint
-	docker build -f Dockerfile.alpine.as-entrypoint -t subnetcalc:entrypoint . ;\
+	docker build -f docker/Dockerfile.alpine.as-entrypoint -t subnetcalc:entrypoint . ;\
 	docker images | grep entrypoint
 
 .PHONY: img-entrypoint-tst
@@ -214,7 +214,7 @@ img-entrypoint-tst: ## - Docker:  tst: tag=entrypoint
 
 .PHONY: img-dev
 img-beta: ## - Docker build: beta
-	docker build -f Dockerfile.dev.from-python -t subnetcalc:dev . ;\
+	docker build -f docker/Dockerfile.dev.from-python -t subnetcalc:dev . ;\
 	docker images | grep beta
 
 .PHONY: img-dev-run
