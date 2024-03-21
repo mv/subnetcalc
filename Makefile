@@ -1,34 +1,33 @@
 # vim:ft=make:ts=8:sts=8:sw=8:noet:tw=80:nowrap:list
 
 # My vars: simple
-_os := $(shell uname -sr)
-_venv := .venv
+_os             := $(shell uname -sr)
+_venv           := .venv
 _python_version := $(shell python -V)
 
-_pkg_repo = pismo/pismo-subnetcalc
+_pkg_repo    := pismo/pismo-subnetcalc
 _pkg_version := $(shell awk -F" = " '/version/ {print $$2}' src/subnetcalc/__init__.py | tr -d "'")
 
-.DEFAULT_GOAL:= help
+.DEFAULT_GOAL:=help
 
 ################################################################################
+##@ Help
 .PHONY: help
 help:   ## - Default goal: list of targets in Makefile
-	@echo
-	@echo "  ## OS             [$(_os)]"
-	@echo "  ## Python Version [$(_python_version)]"
-	@echo "  ## Virtualenv     [$(_venv)]"
-	@echo "  ## Pkg Repo       [$(_pkg_repo)]"
-	@echo "  ## Pkg Version    [$(_pkg_version)]"
-	@echo
-#	@grep -E '^[a-zA-Z][a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
-#	    | awk 'BEGIN {FS = ":.*?## "}; {printf "  make \033[01;33m%-20s\033[0m %s\n", $$1, $$2}' \
-#	    | sort
-#	@echo
-
 	@awk '\
 	  BEGIN { FS = ":.*##"; printf "\nUsage:\n  make \033[01;33m<target>\033[0m\n" }        \
 	  /^##@/                  { printf "\n\033[01;37m  %s   \033[0m\n"   , substr($$0, 5) } \
 	  /^[a-zA-Z0-9_-]+:.*?##/ { printf "  \033[01;33m  %-25s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+	@echo
+
+.PHONY: show
+show:   ## - Show header vars
+	@echo
+	@echo "  ## OS             [${_os}]"
+	@echo "  ## Python Version [${_python_version}]"
+	@echo "  ## Virtualenv     [${_venv}]"
+	@echo "  ## Pkg Repo       [${_pkg_repo}]"
+	@echo "  ## Pkg Version    [${_pkg_version}]"
 	@echo
 
 ################################################################################
