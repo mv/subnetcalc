@@ -1,23 +1,20 @@
 [build-system]
-requires = ["setuptools>=61.0"]
-build-backend = "setuptools.build_meta"
+#equires = ["setuptools>=61.0"]
+#uild-backend = "setuptools.build_meta"
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
 
-#[tool.setuptools.packages.find]
 
 
 [project]
-name = "subnetcalc"
-description = "Subnetcalc: A command line utility to calculate VPC subnets organized in layers of different sizes."
-
-authors = [ { name='Mv/Marcus Ferreira', email='marcus.ferreira@pismo.io' } ]
-
+name    = "subnetcalc"
 version = "0.2.2.1"
 
+description = "Subnetcalc: A command line utility to calculate VPC subnets organized in layers of different sizes."
+authors     = [ { name='Mv/Marcus Ferreira', email='marcus.ferreira@pismo.io' } ]
+readme      = "README.md"
+
 requires-python = ">=3.11"
-
-readme = "README.md"
-#dependencies = [ "" ]
-
 classifiers = [
     "Programming Language :: Python :: 3",
     'Programming Language :: Python :: 3.11',
@@ -27,7 +24,16 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/pismo/pismo-subnetcalc"
-Issues = "https://github.com/pismo/pismo-subnetcalc/issues"
+Issues   = "https://github.com/pismo/pismo-subnetcalc/issues"
 
 [project.scripts]
 subnetcalc = "subnetcalc:cli.main"
+
+[tool.poetry]
+name    = "subnetcalc"
+version = "0.2.2.2"
+license = "Private"
+
+description = "Subnetcalc: A command line utility to calculate VPC subnets organized in layers of different sizes."
+authors     = [ 'Mv-Marcus Ferreira <marcus.ferreira@pismo.io>' ]
+readme      = "README.md"
